@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auryx VIP</title>
+<meta name="claude:search" content="A one-page website for the Auryx VIP trading group on Telegram. Visitors see what the group offers, including gold, Bitcoin and Nasdaq signals, the traders who post them, copy-trading guides and a lot size guide, then join the free Telegram group or start VIP sign-up. Dark black and purple design with a candlestick chart illustration, similar to a trading community landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0710;--band:#140d1d;--ink:#f3eefa;--mute:#b7abc8;--p:#8b3dff;--p2:#b98bff;--line:#2b2038;--gold:#e8c15a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.08;margin:0 0 .5em;font-weight:700}
+h2{font-size:clamp(28px,5vw,44px)}h3{font-size:18px;font-weight:500}
+a{color:inherit}.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.p{background:var(--p);color:#fff}.btn.o{border:1.5px solid var(--p2);color:var(--p2)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+section{padding:72px 0}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.btn.p{animation:glow 2.6s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 8px rgba(139,61,255,.18),0 0 28px rgba(139,61,255,.55)}}
+.btn{transition:transform .2s}.btn:hover{transform:translateY(-2px)}html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(11,7,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Unbounded;font-weight:700;text-decoration:none;font-size:18px}
+.links{display:flex;gap:22px;font-size:15px;color:var(--mute)}.links a{text-decoration:none}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:760px){.links{display:none}}
+</style>
+<nav><div class="w">
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#8b3dff" stroke-width="3"/><path d="M12 29 20 10l8 19M15.5 22h9" fill="none" stroke="#f3eefa" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Auryx VIP</a>
+  <div class="links"><a href="#offer">What you get</a><a href="#signals">Signals</a><a href="#traders">Traders</a><a href="#join">How to join</a><a href="#lots">Lot sizes</a><a href="#faq">FAQ</a></div>
+  <a class="btn p" href="https://t.me/+P2L1n_zxEkdlOGM8" data-free>Join free</a>
+</div></nav>
+
+<style>
+.hero{padding:56px 0 64px;background:radial-gradient(60% 70% at 80% 40%,#2a1250 0,transparent 70%)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,6.4vw,64px);margin-bottom:18px}
+.hero h1 span{color:var(--p2)}
+.hero p{font-size:18px;color:var(--mute);max-width:34em;margin:0 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:36px}
+.stats b{display:block;font-family:Unbounded;font-size:26px;color:var(--ink)}.stats span{font-size:14px;color:var(--mute)}
+.chart{width:100%;height:auto;display:block;border-radius:24px;background:#120a1c;border:1px solid var(--line)}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.chart{order:-1}}
+#candles>g{opacity:0;transform-box:fill-box;transform-origin:center bottom;animation:rise .45s ease-out forwards}
+@keyframes rise{from{opacity:0;transform:scaleY(.2)}to{opacity:1;transform:none}}
+#area{opacity:0;animation:fade 1.2s ease 1.6s forwards}@keyframes fade{to{opacity:1}}
+.pill{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+#entry{stroke-dashoffset:0;animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-12}}
+#live{animation:blink 1.2s ease-in-out infinite}@keyframes blink{50%{opacity:.25}}
+.hero h1,.hero p,.hero .ctas,.stats{animation:up .8s ease both}.hero p{animation-delay:.12s}.hero .ctas{animation-delay:.24s}.stats{animation-delay:.36s}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.tick{overflow:hidden;border-block:1px solid var(--line);background:#0f0917;padding:14px 0}
+.tick div{display:flex;gap:44px;width:max-content;animation:scroll 32s linear infinite;font-family:Unbounded;font-size:14px;color:var(--mute);white-space:nowrap}
+.tick b{color:var(--p2);font-weight:500}@keyframes scroll{to{transform:translateX(-50%)}}
+</style>
+<header class="hero" id="top"><div class="w">
+  <div>
+    <h1>Trade gold with <span>Auryx VIP</span></h1>
+    <p>Gold, Bitcoin and Nasdaq signals from six traders, clear copy-trading guides and a community that helps you get set up properly, all on Telegram.</p>
+    <div class="ctas">
+      <a class="btn p" href="https://t.me/+P2L1n_zxEkdlOGM8" data-free><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8L18 6.6c.4-.3-.1-.5-.6-.2L6.8 13.1 2.2 11.7c-1-.3-1-1 .2-1.5L20.6 3.2c.8-.3 1.6.2 1.3 1.1Z"/></svg>Join the free group</a>
+      <a class="btn o" href="https://t.me/auryxsignupbot">Get VIP access</a>
+    </div>
+    <div class="stats">
+      <div><b>1000s</b><span>of members</span></div>
+      <div><b>6</b><span>signal traders</span></div>
+      <div><b>3</b><span>markets: XAU, BTC, NAS</span></div>
+    </div>
+  </div>
+  <svg class="chart" viewBox="0 0 560 420" role="img" aria-label="Illustration of a gold candlestick chart with a buy signal">
+    <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8b3dff" stop-opacity=".35"/><stop offset="1" stop-color="#8b3dff" stop-opacity="0"/></linearGradient></defs>
+    <g stroke="#2b2038" stroke-width="1"><path d="M0 90h560M0 170h560M0 250h560M0 330h560"/></g>
+    <text x="24" y="40" fill="#b7abc8" font-family="Inter" font-size="15">XAUUSD · 15m</text>
+    <text x="24" y="66" fill="#f3eefa" font-family="Unbounded" font-size="22">Gold</text>
+    <path id="area" fill="url(#g)"/>
+    <g id="candles"></g>
+    <circle id="live" cx="500" cy="36" r="5" fill="#8b3dff"/><text x="490" y="41" fill="#b7abc8" font-family="Inter" font-size="13" text-anchor="end">Live</text>
+    <g font-family="Inter" font-size="13" font-weight="600">
+      <path id="entry" d="M40 262H540" stroke="#e8c15a" stroke-dasharray="6 6"/><text x="44" y="255" fill="#e8c15a">Entry</text>
+      <g class="pill" style="animation-delay:2s"><rect x="388" y="96" width="150" height="34" rx="17" fill="#8b3dff"/><text x="463" y="118" fill="#fff" text-anchor="middle">TP · next level</text></g>
+      <g class="pill" style="animation-delay:2.3s"><rect x="388" y="306" width="150" height="34" rx="17" fill="#2b2038"/><text x="463" y="328" fill="#f3eefa" text-anchor="middle">SL · below level</text></g>
+    </g>
+  </svg>
+</div></header>
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+
+<style>
+#offer{background:var(--band)}
+.lead{color:var(--mute);font-size:18px;max-width:40em;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card p{color:var(--mute);margin:0}
+.ic{width:44px;height:44px;border-radius:12px;background:#21123a;display:grid;place-items:center;margin-bottom:16px;color:var(--p2)}
+</style>
+<section id="offer"><div class="w">
+  <h2>Everything the group gives you</h2>
+  <p class="lead">From your first trade to running bigger lots, the group covers the signals and the know-how.</p>
+  <div class="grid" id="offers"></div>
+</div></section>
+
+<style>
+#signals{background:radial-gradient(50% 60% at 15% 30%,#24104a 0,transparent 70%)}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:start}
+.bub{background:#1b1328;border:1px solid var(--line);border-radius:20px 20px 20px 6px;padding:18px 20px;font-size:16px}
+.bub .hd{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin-bottom:10px}
+.bub .hd b{color:var(--p2)}
+.bub .dir{font-family:Unbounded;font-size:19px;margin-bottom:12px}
+.dir.buy span{color:#7ee0a4}.dir.sell span{color:#ff8aa8}
+.lv{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.lv li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:3px 0}
+.lv li:last-child{border:0;color:#ff8aa8}
+.mg{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.mg span{background:#1b1328;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:15px}
+.src{color:var(--mute);font-size:13px;margin-top:16px}
+</style>
+<section id="signals"><div class="w">
+  <h2>What a signal looks like</h2>
+  <p class="lead">Every trade comes with an entry zone, several take profits and a stop loss, so you always know where you're getting in and out.</p>
+  <div class="sg" id="sigs"></div>
+  <div class="mg" id="mgmt"></div>
+  <p class="src">Real signals and messages posted in Auryx VIP on 18 December. Shown to explain the format, not as a recommendation to trade.</p>
+</div></section>
+
+<style>
+.tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.t{border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center;background:linear-gradient(180deg,#1a0f2a,transparent)}
+.av{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--p);font-family:Unbounded;font-weight:700;font-size:18px}
+.t b{font-family:Unbounded;font-size:17px}.t small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+</style>
+<section id="traders"><div class="w">
+  <h2>Meet the traders</h2>
+  <p class="lead">Six traders post into the group. Every signal comes in the same clear format, whether it's gold, Bitcoin or Nasdaq.</p>
+  <div class="tr" id="trs"></div>
+</div></section>
+
+<style>
+#join{background:var(--p);color:#fff}
+#join .lead{color:#efe4ff}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.steps li{background:rgba(11,7,16,.28);border-radius:18px;padding:22px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--p);font-family:Unbounded;font-weight:700;margin-bottom:14px}
+.steps p{margin:0;color:#efe4ff;font-size:15px}
+.ref{margin-top:28px;background:#0b0710;border-radius:22px;padding:26px}
+.ref h3{font-size:22px}.ref p{margin:0 0 18px;color:#d9c8f5}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.refs a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:12px 16px;border-radius:16px;background:#1b1328;border:1px solid #3a2a52;text-decoration:none;font-family:Unbounded;font-size:16px;transition:background .2s,transform .2s}
+.refs a:hover{background:#2a1846;transform:translateY(-2px)}.refs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.refs small{font-family:Inter;font-size:12px;color:var(--p2);margin-top:2px}
+.refs a.def{background:#8b3dff;border-color:#8b3dff}.refs a.def small{color:#efe4ff}
+#join .ctas{margin-top:32px}#join .btn.p{background:#0b0710}#join .btn.o{border-color:#fff;color:#fff}
+</style>
+<section id="join"><div class="w">
+  <h2>How to join VIP</h2>
+  <p class="lead">The sign-up bot walks you through it with tutorial videos. Here's what to expect.</p>
+  <ol class="steps" id="steps"></ol>
+  <div class="ref">
+    <h3>Who sent you?</h3>
+    <p>Register on PU Prime with your referrer's link so you're set up under the right person. Nobody sent you? Use Anitan's link.</p>
+    <div class="refs" id="refs"></div>
+  </div>
+  <div class="ctas">
+    <a class="btn p" href="https://t.me/auryxsignupbot">Start with @auryxsignupbot</a>
+    <a class="btn o" href="https://t.me/+P2L1n_zxEkdlOGM8" data-free>Try the free group first</a>
+  </div>
+</div></section>
+
+<style>
+.lots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-weight:600}
+.bar{height:14px;border-radius:7px;background:#21123a;overflow:hidden}.bar i{display:block;height:100%;background:var(--p)}
+.row span:last-child{color:var(--p2);text-align:end}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+@media(max-width:820px){.lots{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="lots"><div class="w lots">
+  <div>
+    <h2>Lot size made simple</h2>
+    <p class="lead" style="margin-bottom:0">The rule we teach: <b style="color:var(--ink)">£100 = 0.01 lot</b>. Scale up from there and you won't over-risk your account.</p>
+  </div>
+  <div>
+    <div class="rows" id="rows"></div>
+    <p class="note">Worked from the £100 = 0.01 rule. Lower your size if you're new or the market is moving fast.</p>
+  </div>
+</div></section>
+
+<style>
+#faq{background:var(--band)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--p2);font-size:22px;line-height:1}details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin:12px 0 0;max-width:44em}
+</style>
+<section id="faq"><div class="w" style="max-width:860px">
+  <h2>Questions</h2>
+  <div id="faqs"></div>
+</div></section>
+
+<style>
+footer{padding:48px 0;font-size:14px;color:var(--mute)}
+footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center;margin-bottom:28px}
+.risk{border:1px solid var(--line);border-radius:16px;padding:18px 20px;line-height:1.55}
+</style>
+<footer><div class="w">
+  <div class="top">
+    <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#8b3dff" stroke-width="3"/><path d="M12 29 20 10l8 19M15.5 22h9" fill="none" stroke="#f3eefa" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Auryx VIP</a>
+    <div class="ctas"><a class="btn p" href="https://t.me/+P2L1n_zxEkdlOGM8" data-free>Join free on Telegram</a></div>
+  </div>
+  <p class="risk"><b style="color:var(--ink)">Risk warning:</b> Trading CFDs and leveraged products such as gold, indices and crypto carries a high risk of losing money quickly, and you can lose more than you expect. Signals and guides shared in Auryx groups are for education and are not financial advice. Past trades do not guarantee future results. Only trade with money you can afford to lose.</p>
+  <p>© <span id="yr"></span> Auryx VIP</p>
+</div></footer>
+
+<script>
+{
+const ico=d=>`<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></div>`;
+const offers=[
+ ['<path d="M7 4v16M17 6v12M4 8h6v8H4zM14 9h6v6h-6z"/>','Gold signals','XAUUSD entries with stop loss and take profit levels posted straight into the group.'],
+ ['<path d="M3 17l6-6 4 4 8-8M14 7h7v7"/>','Bitcoin and Nasdaq','The same traders also call BTC and NAS100, in the same easy format as gold.'],
+ ['<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>','Copy-trading guide','Step-by-step on how to take a signal and enter the trade on MT5.'],
+ ['<path d="M4 6h16M4 12h10M4 18h6"/>','Layering and breakeven','Learn how to layer entries and move to breakeven to protect your trades.'],
+ ['<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>','Risk and lot sizes','A simple lot size rule so you know how much to risk on any account.'],
+ ['<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>','Tutorial videos','Set-up and how-to videos sent to you by the sign-up bot.'],
+ ['<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4.5"/>','Active community','Thousands of members trading together, with admins on hand to help.'],
+ ['<path d="M21 11.5a8.5 8.5 0 1 1-4-7.2L21 3v5h-5"/>','Help getting set up','Admins guide you through registering, verifying and installing MetaTrader 5.']
+];
+document.getElementById('offers').innerHTML=offers.map(([i,t,p])=>`<div class="card">${ico(i)}<h3>${t}</h3><p>${p}</p></div>`).join('');
+
+const sigs=[
+ ['AnitanFX','13:17','buy','3654–3648',['3659','3665','3675','3680','3700','3730','3770'],'3630'],
+ ['AnitanFX','13:26','sell','3653–3660',['3649','3640','3630','3615','3600'],'3677'],
+ ['AnitanFX','14:43','buy','3632–3625',['3640','3650','3670','3700','3730','3750'],'3610']
+];
+document.getElementById('sigs').innerHTML=sigs.map(([who,t,d,z,tps,sl])=>`<div class="bub"><div class="hd"><b>${who}</b><span>${t}</span></div><div class="dir ${d}"><span>${d==='buy'?'Buy':'Sell'}</span> XAUUSD ${z}</div><ul class="lv">${tps.map((v,i)=>`<li><span>TP${i+1}</span><span>${v}</span></li>`).join('')}<li><span>SL</span><span>${sl}</span></li></ul></div>`).join('');
+document.getElementById('mgmt').innerHTML=['“Go breakeven”','“Close worst entry and go breakeven at entry”','“Small lots”','“Please don’t over risk”','“Next buys from 3632–3625. Not a signal, just a prediction”'].map(m=>`<span>${m}</span>`).join('');
+
+const trs=['AMEX','PBR','YFX','ZFX','AnitanFX','AFX'];
+document.getElementById('trs').innerHTML=trs.map(n=>`<div class="t"><div class="av">${n.slice(0,2)}</div><b>${n}</b><small>Gold · BTC · NAS</small></div>`).join('');
+
+const steps=[
+ ['Message the sign-up bot','Open @auryxsignupbot and tell it who referred you, so you get the right link.'],
+ ['Register on PU Prime','Sign up with your referrer’s link below and verify your account.'],
+ ['Fund your account','Make your deposit. Use the lot size guide to plan your risk.'],
+ ['Install MetaTrader 5','Log in and add the XAUUSD.s chart, as shown in the tutorial video.'],
+ ['Get approved and invited','An admin checks your sign-up and sends your VIP invite.']
+];
+document.getElementById('steps').innerHTML=steps.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join('');
+
+const refs=[
+ ['Anitan','anitanfx',1],['ABFX','DnAWw9E6'],['Sellz','7VthZDA1'],['Yz','itzyzyz'],['Kaisess','E5ZvP5qz'],['Tekz','owanR0kY']
+];
+document.getElementById('refs').innerHTML=refs.map(([n,c,d])=>`<a class="${d?'def':''}" href="https://puvip.co/la-partners/${c}" rel="noopener">${n}<small>${d?'No referrer? Pick this':'Sign up on PU Prime'}</small></a>`).join('');
+
+const acc=[100,200,500,1000,2000];
+document.getElementById('rows').innerHTML=acc.map(a=>`<div class="row"><span>£${a.toLocaleString('en-GB')}</span><div class="bar"><i style="width:${a/20}%"></i></div><span>${(a/10000).toFixed(2)}</span></div>`).join('');
+
+const faqs=[
+ ['Is the free group really free?','Yes. Join on Telegram to see how the group works before you go VIP.'],
+ ['What do I need for VIP?','A verified PU Prime account registered through the link you’re given, a deposit, and MetaTrader 5. The sign-up bot takes you through each step.'],
+ ['I already have a PU Prime account. Can I still join?','Yes, there is a transfer guide for moving your account across. Message the sign-up bot and an admin will help.'],
+ ['How much should I start with?','Only what you can afford to lose. Our rule is 0.01 lot per £100, so size your trades to your balance.'],
+ ['Do I need trading experience?','No. The tutorial videos and copy-trading guide cover how to enter a trade from scratch.'],
+ ['Which markets are covered?','Mainly gold (XAUUSD), plus Bitcoin and Nasdaq.']
+];
+document.getElementById('faqs').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// candlestick illustration
+const svg=document.querySelector('.chart'),g=document.getElementById('candles');
+let p=300,out='',pts=[];
+const seq=[-8,6,-12,10,-6,-14,8,4,-10,12,-4,-18,-8,14,10,16,-6,20,12,18,-8,22];
+seq.forEach((d,i)=>{const x=30+i*16,o=p,c=p-d,hi=Math.min(o,c)-6-(i%3)*3,lo=Math.max(o,c)+6+(i%2)*4,up=c<o,col=up?'#8b3dff':'#4a3a5e';
+ out+=`<g style="animation-delay:${(i*0.07).toFixed(2)}s"><line x1="${x}" x2="${x}" y1="${hi}" y2="${lo}" stroke="${col}" stroke-width="2"/><rect x="${x-5}" y="${Math.min(o,c)}" width="10" height="${Math.max(3,Math.abs(c-o))}" rx="2" fill="${col}"/></g>`;
+ pts.push([x,c]);p=c;});
+// live candle that keeps ticking
+const lx=30+seq.length*16,lo0=p;
+out+=`<g style="animation-delay:${(seq.length*0.07).toFixed(2)}s"><line id="lw" x1="${lx}" x2="${lx}" stroke="#b98bff" stroke-width="2"/><rect id="lb" x="${lx-5}" width="10" rx="2" fill="#b98bff"/></g>`;
+g.innerHTML=out;
+document.getElementById('area').setAttribute('d','M'+pts.map(q=>q.join(' ')).join('L')+`L${pts.at(-1)[0]} 420L30 420Z`);
+const lb=document.getElementById('lb'),lw=document.getElementById('lw');
+let cur=lo0-4,hi=cur,low=lo0;
+const draw=()=>{const top=Math.min(lo0,cur),h=Math.max(3,Math.abs(cur-lo0));lb.setAttribute('y',top);lb.setAttribute('height',h);lw.setAttribute('y1',hi-4);lw.setAttribute('y2',low+4)};
+draw();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{cur=Math.max(lo0-34,Math.min(lo0+10,cur+(Math.random()-.58)*6));hi=Math.min(hi,cur);low=Math.max(low,cur);draw()},450);
+
+// ticker
+const items=['<b>XAUUSD</b> signals','<b>BTCUSD</b> calls','<b>NAS100</b> calls','6 traders','Copy-trading guide','Layering and breakeven','£100 = 0.01 lot','Tutorial videos','Free group on Telegram'];
+document.getElementById('tick').innerHTML=[...items,...items].map(t=>`<span>${t}</span>`).join('<span>✦</span>');
+
+// count-up stats
+document.querySelectorAll('.stats b').forEach(b=>{const m=b.textContent.match(/^(\d+)(.*)$/);if(!m)return;const n=+m[1],suf=m[2];let k=0;const t=setInterval(()=>{k++;b.textContent=Math.round(n*k/30)+suf;if(k>=30)clearInterval(t)},30)});
+
+// reveal on scroll
+const rv=document.querySelectorAll('section h2,.lead,.card,.bub,.mg span,.t,.steps li,.ref,.row,details,.risk');
+rv.forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=((i%4)*0.08)+'s'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+rv.forEach(e=>io.observe(e));
+}
+</script>
+</body>
+</html>
