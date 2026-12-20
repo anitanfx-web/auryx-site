@@ -1,0 +1,21 @@
+name: Update Forex Factory news
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL -A "Mozilla/5.0" https://nfs.faireconomy.media/ff_calendar_thisweek.json -o /tmp/n.json
+          python3 -c "import json;d=json.load(open('/tmp/n.json'));assert isinstance(d,list) and d"
+          cp /tmp/n.json news.json
+      - run: |
+          git config user.name "auryx-news-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          git diff --cached --quiet || (git commit -m "Update news" && git push)
