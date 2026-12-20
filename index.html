@@ -361,7 +361,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 rv.forEach(e=>io.observe(e));
 
 // tabbed sections
-const order=['home','signals','traders','free','join','signup','lots','faq'];
+const order=['home','signup','signals','traders','free','join','lots','faq'];
 const names={home:'Home',signals:'Signals',traders:'Traders',free:'Free VIP',join:'How to join',signup:'Sign up with',lots:'Lot sizes',faq:'FAQ'};
 const tb=document.getElementById('tabs'),pn=document.getElementById('pn');
 tb.innerHTML=order.map(v=>`<a href="#${v}" data-t="${v}">${names[v]}</a>`).join('');
