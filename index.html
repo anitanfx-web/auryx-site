@@ -356,13 +356,19 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
       <div class="cg">
         <div><label for="cbal">Balance (£)</label><input id="cbal" type="number" inputmode="decimal" min="0" step="any" value="200"></div>
         <div><label for="cn">How many entries?</label><input id="cn" type="number" inputmode="numeric" min="1" max="10" step="1" value="3"></div>
-        <div><label for="csl">Stop loss price</label><input id="csl" type="number" inputmode="decimal" step="any" value="3630"></div>
+        <div><label for="csl">Stop loss price</label><input id="csl" type="number" inputmode="decimal" step="any" value="3645"></div>
         <div><label for="ctp">Take profit price</label><input id="ctp" type="number" inputmode="decimal" step="any" value="3665"></div>
       </div>
       <div class="lyr" id="lyr">
         <h4>Where did you layer?</h4>
         <div class="lyh"><span>#</span><span>Entry price</span><span>Lot</span><span>SL / TP</span></div>
         <div id="lyrows"></div>
+      </div>
+      <div class="out">
+        <div><b id="osl"></b><span id="oslu">SL pips</span></div>
+        <div><b id="otp"></b><span id="otpu">TP pips</span></div>
+        <div class="neg"><b id="oloss"></b><span>total if SL is hit</span></div>
+        <div class="pos"><b id="oprof"></b><span>total if TP is hit</span></div>
       </div>
       <div class="rm" id="rm" hidden><div class="top"><b id="rml"></b><span id="rmp"></span></div><div class="rmb"><i id="rmb"></i></div><p id="rmt"></p></div>
       <p class="rr" id="orr"></p>
@@ -576,7 +582,7 @@ const $=i=>document.getElementById(i);
 
 // trade calculator: gold, bitcoin, nasdaq, with the trader's own layers
 const M={
- xau:{unit:'pips',step:.1,val:100,eg:{sl:'3630',tp:'3665',l:['3654','3651','3648']},note:'Gold: 1 lot = 100 oz, so every $1 move is $100 per lot ($1 per 0.01 lot). Pips are counted the way signal groups do, 1 pip = $0.10 move. PU Prime’s own tools count 1 pip = $0.01, so their pip numbers look 10× bigger, but the money is the same.'},
+ xau:{unit:'pips',step:.1,val:100,eg:{sl:'3645',tp:'3665',l:['3654','3651','3648']},note:'Gold: 1 lot = 100 oz, so every $1 move is $100 per lot ($1 per 0.01 lot). Pips are counted the way signal groups do, 1 pip = $0.10 move. PU Prime’s own tools count 1 pip = $0.01, so their pip numbers look 10× bigger, but the money is the same.'},
  btc:{unit:'points',step:1,val:1,eg:null,note:'Bitcoin: 1 lot = 1 BTC, the industry standard, so every $1 move is $1 per lot ($0.01 per 0.01 lot). 1 point here = $1 move. In MT5, tap BTCUSD then Specification to check the contract size is 1.'},
  nas:{unit:'points',step:1,val:1,eg:null,note:'Nasdaq (NAS100 on MT5): 1 lot = 1 contract = $1 per point, so 0.01 lot = $0.01 per point. This is not the CME futures contract (NQ is $20 a point, MNQ is $2).'}
 };
@@ -590,10 +596,11 @@ const fm=n=>'$'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractio
 const fd=n=>(Math.round(n*10)/10).toLocaleString('en-GB',{maximumFractionDigits:1});
 const ok=x=>Number.isFinite(x)&&x>0;
 const rows=$('lyrows');
+const per=n=>Math.max(.01,Math.floor(rule(Math.max(0,+cb.value||0))*100/n)/100).toFixed(2);
 const mk=()=>M[document.querySelector('input[name=cmk]:checked').value];
 const build=()=>{
  const n=Math.min(10,Math.max(1,Math.round(+$('cn').value||1))),have=[...rows.querySelectorAll('.ly')];
- const lotDef=rule(Math.max(0,+cb.value||0)).toFixed(2);
+ const lotDef=per(n);
  for(let i=have.length;i<n;i++){
   const prev=have.length||i?rows.querySelectorAll('.ly'):[],pv=i?parseFloat(rows.querySelector(`#lp${i}`)?.value):NaN,pv2=i>1?parseFloat(rows.querySelector(`#lp${i-1}`)?.value):NaN;
   const guess=ok(pv)&&ok(pv2)?+(pv+(pv-pv2)).toFixed(2):'';
@@ -635,7 +642,7 @@ document.querySelectorAll('input[name=cmk]').forEach(r=>r.addEventListener('chan
  rows.querySelectorAll('.ly').forEach((x,i)=>{$('lp'+(i+1)).value=eg&&eg.l[i]?eg.l[i]:''});
  ['csl','ctp'].forEach(id=>{$(id).placeholder=eg?'':'Type a price'});calc()}));
 document.querySelectorAll('input[name=cdir]').forEach(r=>r.addEventListener('change',calc));
-cb.addEventListener('input',()=>{const d=rule(Math.max(0,+cb.value||0)).toFixed(2);rows.querySelectorAll('[id^=ll]').forEach(x=>{x.value=d});calc()});
+cb.addEventListener('input',()=>{const d=per(rows.querySelectorAll('.ly').length||1);rows.querySelectorAll('[id^=ll]').forEach(x=>{x.value=d});calc()});
 $('cn').addEventListener('input',()=>{build();calc()});
 ['csl','ctp'].forEach(id=>$(id).addEventListener('input',calc));
 build();['3654','3651','3648'].forEach((v,i)=>{const x=$('lp'+(i+1));if(x)x.value=v});calc();
