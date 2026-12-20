@@ -289,6 +289,20 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .calc input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
 .out div{background:#1b1328;border-radius:16px;padding:14px}.out b{display:block;font-family:Unbounded;font-size:26px;color:var(--p2)}.out span{font-size:13px;color:var(--mute)}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--bg);border:1px solid var(--line);margin:4px 0 8px}
+.calc .seg label{flex:1;margin:0;position:relative;display:block}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:999px;color:var(--mute);font-weight:600;font-size:15px;transition:background .2s,color .2s}
+.seg input:checked+span{background:var(--p);color:#fff}
+.seg.dir input[value=buy]:checked+span{background:#2f9e62}.seg.dir input[value=sell]:checked+span{background:#d6456b}
+.seg input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.out .neg b{color:#ff8aa8}.out .pos b{color:#7ee0a4}
+.rm{margin-top:14px;padding:14px 16px;border-radius:16px;background:#1b1328;border:1px solid var(--line)}.rm[hidden]{display:none}
+.rm .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rm b{font-family:Unbounded;font-size:18px}.rm span{color:var(--mute);font-size:14px}
+.rmb{height:10px;border-radius:5px;background:#2b2038;margin:10px 0;overflow:hidden}.rmb i{display:block;height:100%;border-radius:5px;transition:width .4s,background .4s}
+.rm p{margin:0;font-size:14px;color:var(--mute)}
+.rr{margin:12px 0 0;font-weight:600}.rr:empty{display:none}
 .warn{margin:12px 0 0;font-size:14px;color:#ff8aa8}.warn[hidden]{display:none}
 .ses{display:grid;gap:12px}
 .sr{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px;font-weight:600}
@@ -320,12 +334,34 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
   <h2>Trading tools</h2>
   <p class="lead">Work out your lot size, see which markets are open and check the news before you trade.</p>
   <div class="tg">
-    <div class="box calc"><h3>Lot size calculator</h3>
-      <label for="cbal">Account balance (£)</label><input id="cbal" type="number" inputmode="decimal" min="0" step="any" value="200">
-      <label for="csl">Stop loss (pips)</label><input id="csl" type="number" inputmode="decimal" min="0" step="any" value="40">
-      <div class="out"><div><b id="olot"></b><span>lot size</span></div><div><b id="orisk"></b><span>lost if SL is hit</span></div></div>
+    <div class="box calc"><h3>Trade calculator</h3>
+      <div class="seg" role="radiogroup" aria-label="Market">
+        <label><input type="radio" name="cmk" id="mk-xau" value="xau" checked><span>Gold</span></label>
+        <label><input type="radio" name="cmk" id="mk-btc" value="btc"><span>Bitcoin</span></label>
+        <label><input type="radio" name="cmk" id="mk-nas" value="nas"><span>Nasdaq</span></label>
+      </div>
+      <div class="seg dir" role="radiogroup" aria-label="Direction">
+        <label><input type="radio" name="cdir" id="dir-buy" value="buy" checked><span>Buy</span></label>
+        <label><input type="radio" name="cdir" id="dir-sell" value="sell"><span>Sell</span></label>
+      </div>
+      <div class="cg">
+        <div><label for="cbal">Balance (£)</label><input id="cbal" type="number" inputmode="decimal" min="0" step="any" value="200"></div>
+        <div><label for="clot">Lot per entry</label><input id="clot" type="number" inputmode="decimal" min="0.01" step="0.01" value="0.02"></div>
+        <div><label for="cent">Entry price</label><input id="cent" type="number" inputmode="decimal" step="any" value="3654"></div>
+        <div><label for="cn">Number of entries</label><input id="cn" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
+        <div><label for="csl">Stop loss price</label><input id="csl" type="number" inputmode="decimal" step="any" value="3650"></div>
+        <div><label for="ctp">Take profit price</label><input id="ctp" type="number" inputmode="decimal" step="any" value="3665"></div>
+      </div>
+      <div class="out">
+        <div><b id="osl"></b><span id="oslu">SL pips</span></div>
+        <div><b id="otp"></b><span id="otpu">TP pips</span></div>
+        <div class="neg"><b id="oloss"></b><span>if SL is hit</span></div>
+        <div class="pos"><b id="oprof"></b><span>if TP is hit</span></div>
+      </div>
+      <div class="rm" id="rm" hidden><div class="top"><b id="rml"></b><span id="rmp"></span></div><div class="rmb"><i id="rmb"></i></div><p id="rmt"></p></div>
+      <p class="rr" id="orr"></p>
       <p class="warn" id="cwarn" hidden></p>
-      <p class="note">Uses our £100 = 0.01 lot rule. On gold, 1 pip on 0.01 lot is $0.10, so the loss is shown in US dollars.</p>
+      <p class="note" id="cnote"></p>
     </div>
     <div class="box"><h3>Market sessions</h3>
       <p id="sesnow"></p>
@@ -532,12 +568,51 @@ document.body.prepend(bg);
 
 const $=i=>document.getElementById(i);
 
-// lot size calculator
-const cb=$('cbal'),cs=$('csl');
-const calc=()=>{const b=Math.max(0,+cb.value||0),sl=Math.max(0,+cs.value||0);const lot=Math.max(1,Math.floor(b/100))/100;
- $('olot').textContent=lot.toFixed(2);$('orisk').textContent='$'+(lot*10*sl).toLocaleString('en-GB',{maximumFractionDigits:2});
- const w=$('cwarn');w.hidden=b>=100;w.textContent=b<50?'The minimum deposit is £50.':'0.01 is the smallest lot, so you’re above the £100 rule. Trade carefully.'};
-cb.addEventListener('input',calc);cs.addEventListener('input',calc);calc();
+// trade calculator: gold, bitcoin, nasdaq
+const M={
+ xau:{unit:'pips',step:.1,val:100,eg:['3654','3650','3665'],note:'Gold: 1 pip = $0.10 of price, so 3654 to 3650 is 40 pips. 0.01 lot makes or loses about $0.10 per pip.'},
+ btc:{unit:'points',step:1,val:1,eg:null,note:'Bitcoin: 1 point = $1 of price. Worked on 1 lot = 1 BTC, so 0.01 lot is about $0.01 per point. Brokers differ: check the contract size in MT5 (tap the symbol, then Specification).'},
+ nas:{unit:'points',step:1,val:1,eg:null,note:'Nasdaq (NAS100): 1 point = 1.0 of price. Worked on 1 lot = $1 per point. Brokers differ: check the contract size in MT5 (tap the symbol, then Specification).'}
+};
+const cb=$('cbal');let manualLot=false,fx=1.3,fxLive=false;
+const LV=[[2,'Low risk','#7ee0a4','A loss here is small. Good for growing your account steadily.'],
+ [4,'Medium risk','#e8c15a','Manageable, but don’t stack lots of trades like this at once.'],
+ [8,'High risk','#ff9f5a','One loss takes a big bite. Lower your lot size or tighten your stop loss.'],
+ [Infinity,'Very high risk','#ff5a78','You could lose a big part of your account on one trade. Cut your size.']];
+const rule=b=>Math.max(1,Math.floor(b/100))/100;
+const fm=n=>'$'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fd=n=>(Math.round(n*10)/10).toLocaleString('en-GB',{maximumFractionDigits:1});
+const ok=x=>Number.isFinite(x)&&x>0;
+const calc=()=>{
+ const m=M[document.querySelector('input[name=cmk]:checked').value],buy=$('dir-buy').checked,b=Math.max(0,+cb.value||0);
+ if(!manualLot)$('clot').value=rule(b).toFixed(2);
+ const lot=Math.max(0,+$('clot').value||0),n=Math.max(1,Math.round(+$('cn').value||1));
+ const e=parseFloat($('cent').value),sl=parseFloat($('csl').value),tp=parseFloat($('ctp').value),w=[];
+ let ds=null,dt=null;
+ if(ok(e)&&ok(sl)){ds=Math.abs(e-sl);if(buy?sl>=e:sl<=e)w.push(`On a ${buy?'buy':'sell'}, the stop loss goes ${buy?'below':'above'} your entry.`)}
+ if(ok(e)&&ok(tp)){dt=Math.abs(tp-e);if(buy?tp<=e:tp>=e)w.push(`On a ${buy?'buy':'sell'}, the take profit goes ${buy?'above':'below'} your entry.`)}
+ $('osl').textContent=ds==null?'–':fd(ds/m.step);$('oslu').textContent='SL '+m.unit;
+ $('otp').textContent=dt==null?'–':fd(dt/m.step);$('otpu').textContent='TP '+m.unit;
+ $('oloss').textContent=ds==null?'–':'−'+fm(ds*m.val*lot*n);
+ $('oprof').textContent=dt==null?'–':'+'+fm(dt*m.val*lot*n);
+ const rm=$('rm'),setR=(l,p,c,t,wd)=>{rm.hidden=false;$('rml').textContent=l;$('rml').style.color=c;$('rmp').textContent=p;$('rmb').style.width=wd+'%';$('rmb').style.background=c;$('rmt').textContent=t};
+ if(ok(e)&&!ok(sl))setR('No stop loss','','#ff5a78','Without a stop loss your risk has no limit. Always set one.',100);
+ else if(ds!=null&&b>0&&lot>0){const pct=ds*m.val*lot*n/(b*fx)*100,L=LV.find(x=>pct<=x[0]);
+  setR(L[1],`${pct<10?pct.toFixed(1):Math.round(pct)}% of your balance`,L[2],L[3]+(fxLive?'':' (£ worked out at about $1.30.)'),Math.min(100,pct/10*100))}
+ else rm.hidden=true;
+ const tot=n>1?`${n} entries × ${lot.toFixed(2)} = ${(lot*n).toFixed(2)} lots`:'';
+ $('orr').textContent=[ds&&dt?`Risk to reward 1:${(dt/ds).toFixed(1)}`:'',tot].filter(Boolean).join(' · ');
+ if(b<50)w.push('The minimum deposit is £50.');else if(lot*n>rule(b)+1e-9)w.push(`Total size is above our £100 = 0.01 rule (${rule(b).toFixed(2)} lots for £${b.toLocaleString('en-GB')}).`);
+ const cw=$('cwarn');cw.textContent=w.join(' ');cw.hidden=!w.length;
+ $('cnote').textContent=m.note;
+};
+document.querySelectorAll('input[name=cmk]').forEach(r=>r.addEventListener('change',()=>{
+ const eg=M[r.value].eg;['cent','csl','ctp'].forEach((id,i)=>{$(id).value=eg?eg[i]:'';$(id).placeholder=eg?'':'Type a price'});calc()}));
+document.querySelectorAll('input[name=cdir]').forEach(r=>r.addEventListener('change',calc));
+cb.addEventListener('input',()=>{manualLot=false;calc()});
+$('clot').addEventListener('input',()=>{manualLot=true;calc()});
+['cn','cent','csl','ctp'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
 
 // market sessions
 const S=[['Sydney','Australia/Sydney',7,16],['Tokyo','Asia/Tokyo',9,18],['London','Europe/London',8,17],['New York','America/New_York',8,17]];
@@ -567,6 +642,7 @@ const tv=(id,src,cfg)=>{const box=$(id);if(box.dataset.l)return;box.dataset.l='1
 const loadTools=()=>{
  tv('tvchart','embed-widget-advanced-chart.js',{autosize:true,symbol:'OANDA:XAUUSD',interval:'15',timezone:'Europe/London',theme:'dark',style:'1',locale:'en',allow_symbol_change:true,hide_side_toolbar:true,backgroundColor:'rgba(11,7,16,1)',support_host:'https://www.tradingview.com'});
  loadNews();
+ if(!fxLive)fetch('https://api.frankfurter.app/latest?from=GBP&to=USD').then(r=>r.json()).then(d=>{const r=+d?.rates?.USD;if(r>0.5&&r<3){fx=r;fxLive=true;calc()}}).catch(()=>{});
 };
 
 // Forex Factory news (USD, high and medium impact), cached for an hour
