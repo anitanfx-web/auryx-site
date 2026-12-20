@@ -298,6 +298,73 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 </div></section>
 
 <style>
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.box{border:1px solid var(--line);border-radius:22px;background:#120a1c;padding:22px}
+.box h3{font-size:20px}
+.calc label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
+.calc input{width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 18px Inter,sans-serif}
+.calc input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
+.out div{background:#1b1328;border-radius:16px;padding:14px}.out b{display:block;font-family:Unbounded;font-size:26px;color:var(--p2)}.out span{font-size:13px;color:var(--mute)}
+.warn{margin:12px 0 0;font-size:14px;color:#ff8aa8}.warn[hidden]{display:none}
+.ses{display:grid;gap:12px}
+.sr{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px;font-weight:600}
+.sr small{display:block;color:var(--mute);font-size:12px;font-weight:500}
+.sr.on small{color:#7ee0a4}
+.trk{position:relative;height:26px;border-radius:8px;background:#1b1328;overflow:hidden}
+.trk i{position:absolute;top:0;bottom:0;border-radius:6px;background:#3a2266}
+.sr.on .trk i:first-child{background:#7ee0a4}
+.now{position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--gold);animation:blink 1.6s ease-in-out infinite}
+.ax{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;font-size:12px;color:var(--mute);margin-top:8px}
+.ax div{display:flex;justify-content:space-between}
+#sesnow{margin:0 0 14px;font-weight:600;color:var(--ink)}
+.tvc{height:460px;border-radius:16px;overflow:hidden;background:#0b0710}
+.tvc.cal{height:540px}.tvc[hidden]{display:none}
+.ff{display:grid;gap:8px}
+.ff h4{margin:14px 0 2px;font-family:Unbounded;font-size:14px;color:var(--p2);font-weight:500}
+.fe{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:#1b1328;border:1px solid var(--line)}
+.fe time{font-weight:600;font-size:14px}.fe b{font-size:15px}.fe small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.fe span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.fe.High span{background:rgba(255,90,120,.18);color:#ff8aa8}.fe.Medium span{background:rgba(232,193,90,.16);color:var(--gold)}
+.fe.High{border-color:rgba(255,138,168,.45)}.fe.past{opacity:.45}
+.fe.next{box-shadow:0 0 0 2px var(--gold);animation:pglow 3s ease-in-out infinite}
+.tvc p{padding:20px;color:var(--mute);margin:0}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.gl div{border:1px solid var(--line);border-radius:18px;padding:18px;background:#120a1c}
+.gl b{font-family:Unbounded;font-size:17px;color:var(--p2)}.gl p{margin:6px 0 0;color:var(--mute);font-size:15px}
+</style>
+<section id="tools" data-v="tools"><div class="w">
+  <h2>Trading tools</h2>
+  <p class="lead">Work out your lot size, see which markets are open and check the news before you trade.</p>
+  <div class="tg">
+    <div class="box calc"><h3>Lot size calculator</h3>
+      <label for="cbal">Account balance (£)</label><input id="cbal" type="number" inputmode="decimal" min="0" step="any" value="200">
+      <label for="csl">Stop loss (pips)</label><input id="csl" type="number" inputmode="decimal" min="0" step="any" value="40">
+      <div class="out"><div><b id="olot"></b><span>lot size</span></div><div><b id="orisk"></b><span>lost if SL is hit</span></div></div>
+      <p class="warn" id="cwarn" hidden></p>
+      <p class="note">Uses our £100 = 0.01 lot rule. On gold, 1 pip on 0.01 lot is $0.10, so the loss is shown in US dollars.</p>
+    </div>
+    <div class="box"><h3>Market sessions</h3>
+      <p id="sesnow"></p>
+      <div class="ses" id="ses"></div>
+      <div class="ax"><span></span><div id="sax"></div></div>
+      <p class="note">Next 24 hours in UK time. Gold moves most when London and New York are open together.</p>
+    </div>
+  </div>
+  <div class="box" style="margin-top:16px"><h3>Live gold chart</h3><div class="tvc" id="tvchart"></div></div>
+  <div class="box" style="margin-top:16px"><h3>News that moves gold</h3><p class="note" style="margin:0 0 12px">This week's high and medium impact US dollar news from Forex Factory, in UK time. Gold often spikes on these: trade small or stay out around red ones.</p>
+    <div class="ff" id="ff"><p class="note">Loading this week's news…</p></div>
+    <div class="tvc cal" id="tvcal" hidden></div>
+  </div>
+</div></section>
+
+<section id="learn" data-v="learn"><div class="w">
+  <h2>Trading words, made simple</h2>
+  <p class="lead">Everything you'll see in the signals, explained in plain English.</p>
+  <div class="gl" id="gl"></div>
+</div></section>
+
+<style>
 #faq{background:var(--band)}
 details{border-bottom:1px solid var(--line);padding:18px 0}
 summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -460,6 +527,88 @@ const bg=document.createElement('div');bg.className='bgc';bg.setAttribute('aria-
 bg.innerHTML=Array.from({length:18},(_,i)=>`<i style="left:${(i*57)%100}%;height:${24+(i*13)%46}px;background:${i%3?'#8b3dff':'#ff8aa8'};animation-duration:${14+(i*7)%16}s;animation-delay:-${((i*3.1)%20).toFixed(1)}s"></i>`).join('');
 document.body.prepend(bg);
 
+const $=i=>document.getElementById(i);
+
+// lot size calculator
+const cb=$('cbal'),cs=$('csl');
+const calc=()=>{const b=Math.max(0,+cb.value||0),sl=Math.max(0,+cs.value||0);const lot=Math.max(1,Math.floor(b/100))/100;
+ $('olot').textContent=lot.toFixed(2);$('orisk').textContent='$'+(lot*10*sl).toLocaleString('en-GB',{maximumFractionDigits:2});
+ const w=$('cwarn');w.hidden=b>=100;w.textContent=b<50?'The minimum deposit is £50.':'0.01 is the smallest lot, so you’re above the £100 rule. Trade carefully.'};
+cb.addEventListener('input',calc);cs.addEventListener('input',calc);calc();
+
+// market sessions
+const S=[['Sydney','Australia/Sydney',7,16],['Tokyo','Asia/Tokyo',9,18],['London','Europe/London',8,17],['New York','America/New_York',8,17]];
+const zp=(d,tz)=>{const o={};new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(d).forEach(p=>{o[p.type]=p.value});return{w:o.weekday,h:+o.hour+(+o.minute)/60}};
+const mkt=d=>{const n=zp(d,'America/New_York');return !(n.w==='Sat'||(n.w==='Fri'&&n.h>=17)||(n.w==='Sun'&&n.h<17))};
+const isOpen=(d,s)=>{if(!mkt(d))return false;const z=zp(d,s[1]);return z.w!=='Sat'&&z.w!=='Sun'&&z.h>=s[2]&&z.h<s[3]};
+const fmt=m=>m>=60?`${Math.floor(m/60)}h${m%60?' '+m%60+'m':''}`:`${m}m`;
+const ukt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'});
+const ses=()=>{
+ const N=96,t0=Date.now(),ds=Array.from({length:N+1},(_,k)=>new Date(t0+k*9e5));
+ $('ses').innerHTML=S.map(s=>{const st=ds.map(d=>isOpen(d,s));let segs='',a=-1;
+  st.forEach((o,k)=>{if(o&&a<0)a=k;if(a>=0&&(!o||k===N)){segs+=`<i style="left:${a/N*100}%;width:${(k-a)/N*100}%"></i>`;a=-1}});
+  const on=st[0],k=st.findIndex(o=>o!==on);
+  const txt=k<0?(on?'open all day':'closed for now'):`${on?'closes':'opens'} in ${fmt(k*15)}`;
+  return `<div class="sr ${on?'on':''}"><div>${s[0]}<small>${on?'Open':'Closed'} · ${txt}</small></div><div class="trk">${segs}<span class="now"></span></div></div>`}).join('');
+ $('sax').innerHTML=[0,24,48,72,96].map(k=>`<span>${k?ukt.format(ds[k]):'Now'}</span>`).join('');
+ const now=ds[0],op=S.filter(s=>isOpen(now,s)).map(s=>s[0]);
+ $('sesnow').textContent=!mkt(now)?'The market is closed for the weekend.':op.includes('London')&&op.includes('New York')?'London and New York are both open: the busiest time for gold.':op.length?`${op.join(' and ')} ${op.length>1?'are':'is'} open now.`:'Quiet hours: no major session is open.';
+};
+ses();setInterval(ses,60000);
+
+// TradingView widgets, loaded when the Tools tab opens
+const tv=(id,src,cfg)=>{const box=$(id);if(box.dataset.l)return;box.dataset.l='1';
+ box.innerHTML='<div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget" style="height:100%"></div></div>';
+ const sc=document.createElement('script');sc.src='https://s3.tradingview.com/external-embedding/'+src;sc.async=true;sc.textContent=JSON.stringify(cfg);
+ sc.onerror=()=>{box.innerHTML='<p>This live widget couldn’t load here. Open JoinAuryx.com to see it.</p>'};box.firstChild.appendChild(sc)};
+const loadTools=()=>{
+ tv('tvchart','embed-widget-advanced-chart.js',{autosize:true,symbol:'OANDA:XAUUSD',interval:'15',timezone:'Europe/London',theme:'dark',style:'1',locale:'en',allow_symbol_change:true,hide_side_toolbar:true,backgroundColor:'rgba(11,7,16,1)',support_host:'https://www.tradingview.com'});
+ loadNews();
+};
+
+// Forex Factory news (USD, high and medium impact), cached for an hour
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ukd=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long',day:'numeric',month:'short'});
+let newsDone=false;
+const drawNews=list=>{
+ const now=Date.now(),ev=list.filter(e=>e.country==='USD'&&(e.impact==='High'||e.impact==='Medium')).map(e=>({...e,t:new Date(e.date)})).filter(e=>!isNaN(e.t)).sort((a,b)=>a.t-b.t);
+ if(!ev.length){$('ff').innerHTML='<p class="note">No high or medium impact US news left this week.</p>';return}
+ const nx=ev.find(e=>e.t>=now);let day='',h='';
+ ev.forEach(e=>{const d=ukd.format(e.t);if(d!==day){day=d;h+=`<h4>${esc(d)}</h4>`}
+  const fc=[e.forecast&&'Forecast '+e.forecast,e.previous&&'Previous '+e.previous].filter(Boolean).join(' · ');
+  h+=`<div class="fe ${e.impact==='High'?'High':'Medium'}${e.t<now?' past':''}${e===nx?' next':''}"><time>${ukt.format(e.t)}</time><div><b>${esc(e.title)}</b>${fc?`<small>${esc(fc)}</small>`:''}</div><span>${e.impact==='High'?'High':'Medium'}</span></div>`});
+ $('ff').innerHTML=h;
+};
+const newsFallback=()=>{$('ff').innerHTML='<p class="note">Couldn’t reach Forex Factory right now, so here’s the TradingView calendar instead.</p>';$('tvcal').hidden=false;
+ tv('tvcal','embed-widget-events.js',{colorTheme:'dark',isTransparent:true,width:'100%',height:'100%',locale:'en',importanceFilter:'0,1',countryFilter:'us'})};
+const loadNews=async()=>{if(newsDone)return;newsDone=true;
+ let c=null;try{c=JSON.parse(localStorage.getItem('auryx-ff')||'null')}catch(e){}
+ if(c&&Date.now()-c.at<36e5&&Array.isArray(c.list)){drawNews(c.list);return}
+ try{const r=await fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.json');if(!r.ok)throw 0;const list=await r.json();if(!Array.isArray(list))throw 0;
+  try{localStorage.setItem('auryx-ff',JSON.stringify({at:Date.now(),list}))}catch(e){}drawNews(list)}
+ catch(e){if(c&&Array.isArray(c.list))drawNews(c.list);else newsFallback()}
+};
+
+// glossary
+const gl=[
+ ['XAUUSD','Gold priced in US dollars. Our main market.'],
+ ['Pip','The step we count price moves in. On gold, 1 pip is $0.10 of price, so 3650.0 to 3654.0 is 40 pips.'],
+ ['Lot','Your trade size. 0.01 is the smallest. On gold, 0.01 lot makes or loses about $0.10 per pip.'],
+ ['Entry zone','The price range to get in. You can enter anywhere inside it.'],
+ ['TP (take profit)','A target price where you close some or all of the trade in profit.'],
+ ['SL (stop loss)','The price where the trade closes automatically to stop a bigger loss. Always set it.'],
+ ['Breakeven','Moving your SL to your entry price, so the trade can’t lose money.'],
+ ['Layering','Opening a few small entries across the entry zone instead of one big one.'],
+ ['Spread','The small gap between the buy and sell price. It gets wider around big news.'],
+ ['Leverage','Lets you open a bigger trade than your balance. It makes wins and losses bigger.'],
+ ['Margin','The part of your balance held to keep your trades open.'],
+ ['Risk to reward','What you could lose compared to what you could make. 1:2 means risking £1 to make £2.'],
+ ['Drawdown','How far your account has dropped from its highest point.'],
+ ['MT5','MetaTrader 5, the app you place your trades in.'],
+ ['BTC and NAS100','Bitcoin and the Nasdaq 100 US stock index. We signal these too.']
+];
+$('gl').innerHTML=gl.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('');
+
 // web app: install prompt + offline support
 const inst=document.getElementById('inst'),ib=document.getElementById('instb');
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -478,21 +627,21 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 document.getElementById('eq').innerHTML=Array.from({length:16},(_,i)=>`<span style="animation-delay:-${((i*0.37)%1.2).toFixed(2)}s;animation-duration:${(0.8+(i*0.23)%0.9).toFixed(2)}s"></span>`).join('');
 
 // ticker
-const items=['<b>XAUUSD</b> signals','<b>BTCUSD</b> calls','<b>NAS100</b> calls','6 traders','Free VIP','Live signals topic','Copy-trading guide','Layering and breakeven','£100 = 0.01 lot','Tutorial videos','Open community on Telegram'];
+const items=['<b>XAUUSD</b> signals','<b>BTCUSD</b> calls','<b>NAS100</b> calls','6 traders','Free VIP','Live signals topic','Copy-trading guide','Layering and breakeven','£100 = 0.01 lot','Tutorial videos','Lot size calculator','Live gold chart','Open community on Telegram'];
 document.getElementById('tick').innerHTML=[...items,...items].map(t=>`<span>${t}</span>`).join('<span>✦</span>');
 
 // count-up stats
 document.querySelectorAll('.stats b').forEach(b=>{const m=b.textContent.match(/^(\d+)(.*)$/);if(!m)return;const n=+m[1],suf=m[2];let k=0;const t=setInterval(()=>{k++;b.textContent=Math.round(n*k/30)+suf;if(k>=30)clearInterval(t)},30)});
 
 // reveal on scroll
-const rv=document.querySelectorAll('section h2,.lead,.card,.bub,.mg span,.t,.steps li,.ref,.row,details,.risk');
+const rv=document.querySelectorAll('section h2,.lead,.card,.bub,.mg span,.t,.steps li,.ref,.row,details,.risk,.box,.gl div');
 rv.forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=((i%4)*0.08)+'s'});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 rv.forEach(e=>io.observe(e));
 
 // tabbed sections
-const order=['home','signup','signals','traders','free','join','lots','faq'];
-const names={home:'Home',signals:'Signals',traders:'Traders',free:'Free VIP',join:'How to join',signup:'Sign up with',lots:'Lot sizes',faq:'FAQ'};
+const order=['home','signup','signals','traders','free','join','tools','learn','lots','faq'];
+const names={home:'Home',signals:'Signals',traders:'Traders',free:'Free VIP',join:'How to join',signup:'Sign up with',tools:'Tools',learn:'Learn',lots:'Lot sizes',faq:'FAQ'};
 const tb=document.getElementById('tabs'),pn=document.getElementById('pn');
 tb.innerHTML=order.map(v=>`<a href="#${v}" data-t="${v}">${names[v]}</a>`).join('');
 const show=()=>{
@@ -501,10 +650,12 @@ const show=()=>{
  tb.querySelectorAll('a').forEach(a=>{const on=a.dataset.t===v;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');tb.scrollLeft=a.offsetLeft-tb.clientWidth/2+a.clientWidth/2}else a.removeAttribute('aria-current')});
  const i=order.indexOf(v),pr=order[i-1],nx=order[i+1];
  pn.innerHTML=(pr?`<a class="btn o" href="#${pr}">← ${names[pr]}</a>`:'<span></span>')+(nx?`<a class="btn p" href="#${nx}">${names[nx]} →</a>`:'');
+ if(v==='tools')loadTools();
  window.scrollTo(0,0);
 };
 addEventListener('hashchange',show);show();
 }
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
