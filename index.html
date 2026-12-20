@@ -715,7 +715,7 @@ if(!standalone&&!closed){
 ib.addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;inst.hidden=true});
 document.getElementById('instx').addEventListener('click',()=>{inst.hidden=true;try{localStorage.setItem('auryx-inst','x')}catch(e){}});
 addEventListener('appinstalled',()=>{inst.hidden=true});
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
 
 // equalizer bars
 document.getElementById('eq').innerHTML=Array.from({length:16},(_,i)=>`<span style="animation-delay:-${((i*0.37)%1.2).toFixed(2)}s;animation-duration:${(0.8+(i*0.23)%0.9).toFixed(2)}s"></span>`).join('');
@@ -736,7 +736,7 @@ rv.forEach(e=>io.observe(e));
 
 // members-only tools: Telegram login, checked against the VIP group by the sign-up bot
 const GATE='https://auryx-signup-production.up.railway.app',TK='auryx-tg';
-const AX={$,esc,ukt};
+const AX={$,esc,ukt,gate:GATE,tk:()=>{try{return localStorage.getItem(TK)}catch(e){return null}}};
 let toolsReady=false,toolsBusy=false,curTab='home';
 const gmsg=t=>document.querySelectorAll('[data-gmsg]').forEach(e=>{e.textContent=t});
 const tgBtn=()=>document.querySelectorAll('.gate.on [data-tg]').forEach(box=>{if(box.dataset.l)return;box.dataset.l='1';
