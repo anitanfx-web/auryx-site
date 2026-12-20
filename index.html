@@ -584,9 +584,11 @@ const newsFallback=()=>{$('ff').innerHTML='<p class="note">Couldn’t reach Fore
 const loadNews=async()=>{if(newsDone)return;newsDone=true;
  let c=null;try{c=JSON.parse(localStorage.getItem('auryx-ff')||'null')}catch(e){}
  if(c&&Date.now()-c.at<36e5&&Array.isArray(c.list)){drawNews(c.list);return}
- try{const r=await fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.json');if(!r.ok)throw 0;const list=await r.json();if(!Array.isArray(list))throw 0;
-  try{localStorage.setItem('auryx-ff',JSON.stringify({at:Date.now(),list}))}catch(e){}drawNews(list)}
- catch(e){if(c&&Array.isArray(c.list))drawNews(c.list);else newsFallback()}
+ const get=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw 0;const l=await r.json();if(!Array.isArray(l)||!l.length)throw 0;return l};
+ let list=null;
+ for(const u of['/news.json','https://nfs.faireconomy.media/ff_calendar_thisweek.json']){try{list=await get(u);break}catch(e){}}
+ if(list){try{localStorage.setItem('auryx-ff',JSON.stringify({at:Date.now(),list}))}catch(e){}drawNews(list)}
+ else if(c&&Array.isArray(c.list))drawNews(c.list);else newsFallback()
 };
 
 // glossary
