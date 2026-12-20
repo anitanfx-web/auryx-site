@@ -197,7 +197,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
   <div class="ref">
     <h3>Who sent you?</h3>
     <p>Register on PU Prime with your referrer's link so you're set up under the right person. Nobody sent you? Use Anitan's link.</p>
-    <div class="refs" id="refs"></div>
+    <a class="btn p" href="#signup" style="background:var(--p)">Choose who you're signing up with</a>
   </div>
   <div class="ref">
     <h3>Already with PU Prime?</h3>
@@ -207,6 +207,22 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
     <a class="btn p" href="https://t.me/auryxsignupbot">Start with @auryxsignupbot</a>
     <a class="btn o" href="https://t.me/+P2L1n_zxEkdlOGM8" data-free>Join our open community first</a>
   </div>
+</div></section>
+
+<style>
+#signup{background:var(--band)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.who a{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--bg);text-decoration:none;transition:transform .2s,border-color .2s}
+.who a:hover{transform:translateY(-2px);border-color:var(--p2)}.who a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.who b{font-family:Unbounded;font-size:22px}.who span{color:var(--mute);font-size:14px}.who em{font-style:normal;color:var(--p2);font-weight:600;margin-top:8px}
+.who a.def{background:var(--p);border-color:var(--p)}.who a.def span,.who a.def em{color:#efe4ff}
+.tip{margin-top:24px;color:var(--mute);font-size:15px;max-width:44em}
+</style>
+<section id="signup" data-v="signup"><div class="w">
+  <h2>Who are you signing up with?</h2>
+  <p class="lead">Pick the person who sent you and register on PU Prime with their link, so you're set up under the right person. Nobody sent you? Sign up with Anitan.</p>
+  <div class="who" id="who"></div>
+  <p class="tip">Not sure who sent you? Ask the person who shared Auryx with you, or message @auryxsignupbot. Already have a PU Prime account? Don't make a new one: see "Already with PU Prime?" on the How to join tab.</p>
 </div></section>
 
 <style>
@@ -285,7 +301,7 @@ document.getElementById('trs').innerHTML=trs.map(n=>`<div class="t"><div class="
 
 const steps=[
  ['Message the sign-up bot','Open @auryxsignupbot and tell it who referred you, so you get the right link.'],
- ['Register on PU Prime','Sign up with your referrer’s link below and verify your account.'],
+ ['Register on PU Prime','Pick who sent you on the Sign up with tab, register with their link and verify your account.'],
  ['Fund your account','Deposit at least £50 (we recommend £200+). Use the lot size guide to plan your risk.'],
  ['Install MetaTrader 5','Log in and add the XAUUSD.s chart, as shown in the tutorial video.'],
  ['Get approved and invited','An admin checks your sign-up and sends your VIP invite.']
@@ -295,7 +311,7 @@ document.getElementById('steps').innerHTML=steps.map(([t,p])=>`<li><h3>${t}</h3>
 const refs=[
  ['Anitan','anitanfx',1],['ABFX','DnAWw9E6'],['Sellz','7VthZDA1'],['Yz','itzyzyz'],['Kaisess','E5ZvP5qz'],['Tekz','owanR0kY']
 ];
-document.getElementById('refs').innerHTML=refs.map(([n,c,d])=>`<a class="${d?'def':''}" href="https://puvip.co/la-partners/${c}" rel="noopener">${n}<small>${d?'No referrer? Pick this':'Sign up on PU Prime'}</small></a>`).join('');
+document.getElementById('who').innerHTML=refs.map(([n,c,d])=>`<a class="${d?'def':''}" href="https://puvip.co/la-partners/${c}" rel="noopener"><b>${n}</b><span>${d?'Sent by Anitan, or nobody sent you':'Sent by '+n}</span><em>Sign up with ${n} →</em></a>`).join('');
 
 const acc=[200,500,1000,2000,5000];
 document.getElementById('rows').innerHTML=acc.map(a=>`<div class="row"><span>£${a.toLocaleString('en-GB')}</span><div class="bar"><i style="width:${a/50}%"></i></div><span>${(a/10000).toFixed(2)}</span></div>`).join('');
@@ -345,8 +361,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 rv.forEach(e=>io.observe(e));
 
 // tabbed sections
-const order=['home','signals','traders','free','join','lots','faq'];
-const names={home:'Home',signals:'Signals',traders:'Traders',free:'Free VIP',join:'How to join',lots:'Lot sizes',faq:'FAQ'};
+const order=['home','signals','traders','free','join','signup','lots','faq'];
+const names={home:'Home',signals:'Signals',traders:'Traders',free:'Free VIP',join:'How to join',signup:'Sign up with',lots:'Lot sizes',faq:'FAQ'};
 const tb=document.getElementById('tabs'),pn=document.getElementById('pn');
 tb.innerHTML=order.map(v=>`<a href="#${v}" data-t="${v}">${names[v]}</a>`).join('');
 const show=()=>{
