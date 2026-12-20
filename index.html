@@ -363,55 +363,23 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .gl div{border:1px solid var(--line);border-radius:18px;padding:18px;background:#120a1c}
 .gl b{font-family:Unbounded;font-size:17px;color:var(--p2)}.gl p{margin:6px 0 0;color:var(--mute);font-size:15px}
 </style>
-<section id="tools" data-v="tools"><div class="w">
-  <h2>Trading tools</h2>
-  <p class="lead">Work out your lot size, see which markets are open and check the news before you trade.</p>
-  <div class="tg">
-    <div class="box calc"><h3>Trade calculator</h3>
-      <div class="seg" role="radiogroup" aria-label="Market">
-        <label><input type="radio" name="cmk" id="mk-xau" value="xau" checked><span>Gold</span></label>
-        <label><input type="radio" name="cmk" id="mk-btc" value="btc"><span>Bitcoin</span></label>
-        <label><input type="radio" name="cmk" id="mk-nas" value="nas"><span>Nasdaq</span></label>
-      </div>
-      <div class="seg dir" role="radiogroup" aria-label="Direction">
-        <label><input type="radio" name="cdir" id="dir-buy" value="buy" checked><span>Buy</span></label>
-        <label><input type="radio" name="cdir" id="dir-sell" value="sell"><span>Sell</span></label>
-      </div>
-      <div class="cg">
-        <div><label for="cbal">Balance (£)</label><input id="cbal" type="number" inputmode="decimal" min="0" step="any" value="200"></div>
-        <div><label for="cn">How many entries?</label><input id="cn" type="number" inputmode="numeric" min="1" max="10" step="1" value="3"></div>
-        <div><label for="csl">Stop loss price</label><input id="csl" type="number" inputmode="decimal" step="any" value="3645"></div>
-        <div><label for="ctp">Take profit price</label><input id="ctp" type="number" inputmode="decimal" step="any" value="3665"></div>
-      </div>
-      <div class="lyr" id="lyr">
-        <h4>Where did you layer?</h4>
-        <div class="lyh"><span>#</span><span>Entry price</span><span>Lot</span><span>SL / TP</span></div>
-        <div id="lyrows"></div>
-      </div>
-      <div class="out">
-        <div><b id="osl"></b><span id="oslu">SL pips</span></div>
-        <div><b id="otp"></b><span id="otpu">TP pips</span></div>
-        <div class="neg"><b id="oloss"></b><span>total if SL is hit</span></div>
-        <div class="pos"><b id="oprof"></b><span>total if TP is hit</span></div>
-      </div>
-      <div class="rm" id="rm" hidden><div class="top"><b id="rml"></b><span id="rmp"></span></div><div class="rmb"><i id="rmb"></i></div><p id="rmt"></p></div>
-      <p class="rr" id="orr"></p>
-      <p class="warn" id="cwarn" hidden></p>
-      <p class="note" id="cnote"></p>
-    </div>
-    <div class="box"><h3>Market sessions</h3>
-      <p id="sesnow"></p>
-      <div class="ses" id="ses"></div>
-      <div class="ax"><span></span><div id="sax"></div></div>
-      <p class="note">Next 24 hours in UK time. Gold moves most when London and New York are open together.</p>
-    </div>
-  </div>
-  <div class="box" style="margin-top:16px"><h3>Live gold chart</h3><div class="tvc" id="tvchart"></div></div>
-  <div class="box" style="margin-top:16px"><h3>News that moves gold</h3><p class="note" style="margin:0 0 12px">This week's high and medium impact US dollar news from Forex Factory, in UK time. Gold often spikes on these: trade small or stay out around red ones.</p>
-    <div class="ff" id="ff"><p class="note">Loading this week's news…</p></div>
-    <div class="tvc cal" id="tvcal" hidden></div>
-  </div>
-</div></section>
+<style>
+.gate{min-height:60vh;display:flex;align-items:center}
+.gbox{max-width:620px;margin:0 auto;text-align:center;padding:36px 24px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(180deg,#1b1328,#120a1c)}
+.glock{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:var(--p);color:#fff;box-shadow:0 0 0 8px rgba(139,61,255,.18)}
+.gbox .lead{margin-left:auto;margin-right:auto}.gbox h2::after{margin-left:auto;margin-right:auto}
+.gtg{min-height:48px;display:flex;justify-content:center;margin-top:22px}
+.gmsg{min-height:1.4em;margin:14px 0 0;color:var(--gold);font-weight:600}
+.gnot{margin-top:18px;color:var(--mute);font-size:15px}.gnot a{color:var(--p2);font-weight:600}
+.gout{background:none;border:0;color:var(--mute);font:500 14px Inter;text-decoration:underline;cursor:pointer;padding:10px}
+</style>
+<section id="gate-tools" class="gate" data-v="tools"><div class="w"><div class="gbox">
+  <div class="glock" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+  <h2>Tools are for VIP members</h2>
+  <p class="lead">The trade calculator, live gold chart, news calendar, sessions clock, lot size guide and journal are free for everyone in Auryx VIP. Log in with the Telegram account you use in VIP.</p>
+  <div class="gtg" data-tg></div><p class="gmsg" role="status" data-gmsg></p>
+  <p class="gnot">Not in VIP yet? It's free. <a href="#signup">Join Auryx VIP</a></p>
+</div></div></section>
 
 <style>
 .lots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
@@ -422,16 +390,6 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .note{color:var(--mute);font-size:14px;margin-top:18px}
 @media(max-width:820px){.lots{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="lots" data-v="tools"><div class="w lots">
-  <div>
-    <h2>Lot size made simple</h2>
-    <p class="lead" style="margin-bottom:0">The rule we teach: <b style="color:var(--ink)">£100 = 0.01 lot</b>. Scale up from there and you won't over-risk your account.</p>
-  </div>
-  <div>
-    <div class="rows" id="rows"></div>
-    <p class="note">Worked from the £100 = 0.01 rule. 0.01 is the smallest lot, so a £50 account is already trading double the rule. That's why we recommend starting with £200+. Lower your size if you're new or the market is moving fast.</p>
-  </div>
-</div></section>
 
 <section id="learn" data-v="learn"><div class="w">
   <h2>Trading words, made simple</h2>
@@ -468,24 +426,13 @@ details p{color:var(--mute);margin:12px 0 0;max-width:44em}
 .qs{text-align:center;border-radius:20px;padding:24px;background:linear-gradient(160deg,#21123a,#0b0710);border:1px solid var(--p)}.qs[hidden]{display:none}
 .qs b{display:block;font-family:Unbounded;font-size:32px}.badge{display:inline-block;margin-top:10px;padding:8px 16px;border-radius:999px;background:var(--gold);color:#3a2a05;font-weight:700;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
 </style>
-<section id="journal" data-v="journal"><div class="w" style="max-width:900px">
-  <h2>Trading journal</h2>
-  <p class="lead">Log every trade and see how you're really doing. It's saved on this phone only, so it's private to you.</p>
-  <form class="box jf" id="jform" novalidate>
-    <div><label for="jm">Market</label><select id="jm"><option value="xau">Gold</option><option value="btc">Bitcoin</option><option value="nas">Nasdaq</option></select></div>
-    <div><label for="jd">Direction</label><select id="jd"><option value="buy">Buy</option><option value="sell">Sell</option></select></div>
-    <div><label for="je">Entry price</label><input id="je" type="number" inputmode="decimal" step="any" placeholder="e.g. 3654"></div>
-    <div><label for="jx">Exit price</label><input id="jx" type="number" inputmode="decimal" step="any" placeholder="e.g. 3665"></div>
-    <div><label for="jl">Lots</label><input id="jl" type="number" inputmode="decimal" min="0.01" step="0.01" value="0.01"></div>
-    <div><label for="jdt">Date</label><input id="jdt" type="date"></div>
-    <div class="full"><label for="jn">Note (optional)</label><input id="jn" type="text" maxlength="80" placeholder="e.g. AnitanFX signal, hit TP2"></div>
-    <p class="jpl full" id="jpl"></p>
-    <button class="btn p jb full" type="submit">Add trade</button>
-  </form>
-  <div class="js" id="jstats"></div>
-  <div class="jl" id="jlist"></div>
-  <button class="jx" id="jclear" type="button" hidden>Delete all trades</button>
-</div></section>
+<section id="gate-journal" class="gate" data-v="journal"><div class="w"><div class="gbox">
+  <div class="glock" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+  <h2>Your journal is for VIP members</h2>
+  <p class="lead">The trade calculator, live gold chart, news calendar, sessions clock, lot size guide and journal are free for everyone in Auryx VIP. Log in with the Telegram account you use in VIP.</p>
+  <div class="gtg" data-tg></div><p class="gmsg" role="status" data-gmsg></p>
+  <p class="gnot">Not in VIP yet? It's free. <a href="#signup">Join Auryx VIP</a></p>
+</div></div></section>
 
 <section id="quiz" data-v="learn"><div class="w" style="max-width:860px">
   <h2>Test yourself</h2>
@@ -627,8 +574,6 @@ picked.addEventListener('click',e=>{if(!e.target.closest('[data-chg]'))return;re
 document.addEventListener('click',e=>{const a=e.target.closest('[data-vip]');if(!a)return;if(ref){e.preventDefault();location.href=BOT+'?start='+ref}else{setTimeout(()=>{who.classList.remove('flash');void who.offsetWidth;who.classList.add('flash')},350)}});
 drawRef();
 
-const acc=[200,500,1000,2000,5000];
-document.getElementById('rows').innerHTML=acc.map(a=>`<div class="row"><span>£${a.toLocaleString('en-GB')}</span><div class="bar"><i style="width:${a/50}%"></i></div><span>${(a/10000).toFixed(2)}</span></div>`).join('');
 
 const faqs=[
  ['What’s the open community?','Our public Telegram group. Anyone can join to see how Auryx works and chat with members before getting VIP.'],
@@ -668,92 +613,8 @@ document.body.prepend(bg);
 
 const $=i=>document.getElementById(i);
 
-// trade calculator: gold, bitcoin, nasdaq, with the trader's own layers
-const M={
- xau:{unit:'pips',step:.1,val:100,eg:{sl:'3645',tp:'3665',l:['3654','3651','3648']},note:'Gold: 1 lot = 100 oz, so every $1 move is $100 per lot ($1 per 0.01 lot). Pips are counted the way signal groups do, 1 pip = $0.10 move. PU Prime’s own tools count 1 pip = $0.01, so their pip numbers look 10× bigger, but the money is the same.'},
- btc:{unit:'points',step:1,val:1,eg:null,note:'Bitcoin: 1 lot = 1 BTC, the industry standard, so every $1 move is $1 per lot ($0.01 per 0.01 lot). 1 point here = $1 move. In MT5, tap BTCUSD then Specification to check the contract size is 1.'},
- nas:{unit:'points',step:1,val:1,eg:null,note:'Nasdaq (NAS100 on MT5): 1 lot = 1 contract = $1 per point, so 0.01 lot = $0.01 per point. This is not the CME futures contract (NQ is $20 a point, MNQ is $2).'}
-};
-const cb=$('cbal');let fx=1.3,fxLive=false;
-const LV=[[2,'Low risk','#7ee0a4','A loss here is small. Good for growing your account steadily.'],
- [4,'Medium risk','#e8c15a','Manageable, but don’t stack lots of trades like this at once.'],
- [8,'High risk','#ff9f5a','One loss takes a big bite. Lower your lot size or tighten your stop loss.'],
- [Infinity,'Very high risk','#ff5a78','You could lose a big part of your account on one trade. Cut your size.']];
-const rule=b=>Math.max(1,Math.floor(b/100))/100;
-const fm=n=>'$'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
-const fd=n=>(Math.round(n*10)/10).toLocaleString('en-GB',{maximumFractionDigits:1});
-const ok=x=>Number.isFinite(x)&&x>0;
-const rows=$('lyrows');
-const per=n=>Math.max(.01,Math.floor(rule(Math.max(0,+cb.value||0))*100/n)/100).toFixed(2);
-const mk=()=>M[document.querySelector('input[name=cmk]:checked').value];
-const build=()=>{
- const n=Math.min(10,Math.max(1,Math.round(+$('cn').value||1))),have=[...rows.querySelectorAll('.ly')];
- const lotDef=per(n);
- for(let i=have.length;i<n;i++){
-  const prev=have.length||i?rows.querySelectorAll('.ly'):[],pv=i?parseFloat(rows.querySelector(`#lp${i}`)?.value):NaN,pv2=i>1?parseFloat(rows.querySelector(`#lp${i-1}`)?.value):NaN;
-  const guess=ok(pv)&&ok(pv2)?+(pv+(pv-pv2)).toFixed(2):'';
-  const d=document.createElement('div');d.className='ly';
-  d.innerHTML=`<b>${i+1}</b><input id="lp${i+1}" type="number" inputmode="decimal" step="any" aria-label="Entry ${i+1} price" placeholder="Price" value="${guess}"><input id="ll${i+1}" type="number" inputmode="decimal" min="0.01" step="0.01" aria-label="Entry ${i+1} lot" value="${lotDef}"><div class="r" id="lr${i+1}">–</div>`;
-  d.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));rows.appendChild(d)}
- [...rows.querySelectorAll('.ly')].forEach((r,i)=>{if(i>=n)r.remove()});
-};
-const calc=()=>{
- const m=mk(),buy=$('dir-buy').checked,b=Math.max(0,+cb.value||0);
- const sl=parseFloat($('csl').value),tp=parseFloat($('ctp').value),w=[];
- const L=[...rows.querySelectorAll('.ly')].map((r,i)=>({p:parseFloat($('lp'+(i+1)).value),l:Math.max(0,+$('ll'+(i+1)).value||0),i:i+1}));
- const F=L.filter(x=>ok(x.p)&&x.l>0),lots=F.reduce((a,x)=>a+x.l,0);
- let loss=null,prof=null,ds=null,dt=null;
- if(F.length&&lots){const avg=F.reduce((a,x)=>a+x.p*x.l,0)/lots;
-  if(ok(sl)){loss=F.reduce((a,x)=>a+Math.abs(x.p-sl)*m.val*x.l,0);ds=Math.abs(avg-sl)}
-  if(ok(tp)){prof=F.reduce((a,x)=>a+Math.abs(tp-x.p)*m.val*x.l,0);dt=Math.abs(tp-avg)}}
- L.forEach(x=>{const el=$('lr'+x.i);if(!ok(x.p)){el.innerHTML='–';return}
-  const a=ok(sl)?Math.abs(x.p-sl):null,c=ok(tp)?Math.abs(tp-x.p):null;
-  el.innerHTML=`<span style="color:#ff8aa8">${a==null?'–':'−'+fm(a*m.val*x.l)}</span><br><span style="color:#7ee0a4">${c==null?'–':'+'+fm(c*m.val*x.l)}</span>`;
-  if(ok(sl)&&(buy?sl>=x.p:sl<=x.p))w.push(`Entry ${x.i}: on a ${buy?'buy':'sell'} the stop loss goes ${buy?'below':'above'} the entry.`);
-  if(ok(tp)&&(buy?tp<=x.p:tp>=x.p))w.push(`Entry ${x.i}: on a ${buy?'buy':'sell'} the take profit goes ${buy?'above':'below'} the entry.`)});
- const mv=d=>d==null?'':' · '+d.toLocaleString('en-GB',{maximumFractionDigits:2})+' move';
- $('osl').textContent=ds==null?'–':fd(ds/m.step);$('oslu').textContent=(F.length>1?'Avg SL ':'SL ')+m.unit+mv(ds);
- $('otp').textContent=dt==null?'–':fd(dt/m.step);$('otpu').textContent=(F.length>1?'Avg TP ':'TP ')+m.unit+mv(dt);
- $('oloss').textContent=loss==null?'–':'−'+fm(loss);$('oprof').textContent=prof==null?'–':'+'+fm(prof);
- const rm=$('rm'),setR=(l,p,c,t,wd)=>{rm.hidden=false;$('rml').textContent=l;$('rml').style.color=c;$('rmp').textContent=p;$('rmb').style.width=wd+'%';$('rmb').style.background=c;$('rmt').textContent=t};
- if(F.length&&!ok(sl))setR('No stop loss','','#ff5a78','Without a stop loss your risk has no limit. Always set one.',100);
- else if(loss!=null&&b>0){const pct=loss/(b*fx)*100,Lv=LV.find(x=>pct<=x[0]);
-  setR(Lv[1],`${pct<10?pct.toFixed(1):Math.round(pct)}% of your balance`,Lv[2],Lv[3]+(fxLive?'':' (£ worked out at about $1.30.)'),Math.min(100,pct/10*100))}
- else rm.hidden=true;
- $('orr').textContent=[ds&&dt?`Risk to reward 1:${(dt/ds).toFixed(1)}`:'',F.length>1?`${F.length} entries · ${lots.toFixed(2)} lots in total`:''].filter(Boolean).join(' · ');
- if(b<50)w.push('The minimum deposit is £50.');else if(lots>rule(b)+1e-9)w.push(`Total size is above our £100 = 0.01 rule (${rule(b).toFixed(2)} lots for £${b.toLocaleString('en-GB')}).`);
- const cw=$('cwarn');cw.textContent=w.join(' ');cw.hidden=!w.length;
- $('cnote').textContent=m.note;
-};
-document.querySelectorAll('input[name=cmk]').forEach(r=>r.addEventListener('change',()=>{
- const eg=M[r.value].eg;$('csl').value=eg?eg.sl:'';$('ctp').value=eg?eg.tp:'';
- rows.querySelectorAll('.ly').forEach((x,i)=>{$('lp'+(i+1)).value=eg&&eg.l[i]?eg.l[i]:''});
- ['csl','ctp'].forEach(id=>{$(id).placeholder=eg?'':'Type a price'});calc()}));
-document.querySelectorAll('input[name=cdir]').forEach(r=>r.addEventListener('change',calc));
-cb.addEventListener('input',()=>{const d=per(rows.querySelectorAll('.ly').length||1);rows.querySelectorAll('[id^=ll]').forEach(x=>{x.value=d});calc()});
-$('cn').addEventListener('input',()=>{build();calc()});
-['csl','ctp'].forEach(id=>$(id).addEventListener('input',calc));
-build();['3654','3651','3648'].forEach((v,i)=>{const x=$('lp'+(i+1));if(x)x.value=v});calc();
-
-// market sessions
-const S=[['Sydney','Australia/Sydney',7,16],['Tokyo','Asia/Tokyo',9,18],['London','Europe/London',8,17],['New York','America/New_York',8,17]];
-const zp=(d,tz)=>{const o={};new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(d).forEach(p=>{o[p.type]=p.value});return{w:o.weekday,h:+o.hour+(+o.minute)/60}};
-const mkt=d=>{const n=zp(d,'America/New_York');return !(n.w==='Sat'||(n.w==='Fri'&&n.h>=17)||(n.w==='Sun'&&n.h<17))};
-const isOpen=(d,s)=>{if(!mkt(d))return false;const z=zp(d,s[1]);return z.w!=='Sat'&&z.w!=='Sun'&&z.h>=s[2]&&z.h<s[3]};
-const fmt=m=>m>=60?`${Math.floor(m/60)}h${m%60?' '+m%60+'m':''}`:`${m}m`;
+// UK time format, used by the news banner
 const ukt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'});
-const ses=()=>{
- const N=96,t0=Date.now(),ds=Array.from({length:N+1},(_,k)=>new Date(t0+k*9e5));
- $('ses').innerHTML=S.map(s=>{const st=ds.map(d=>isOpen(d,s));let segs='',a=-1;
-  st.forEach((o,k)=>{if(o&&a<0)a=k;if(a>=0&&(!o||k===N)){segs+=`<i style="left:${a/N*100}%;width:${(k-a)/N*100}%"></i>`;a=-1}});
-  const on=st[0],k=st.findIndex(o=>o!==on);
-  const txt=k<0?(on?'open all day':'closed for now'):`${on?'closes':'opens'} in ${fmt(k*15)}`;
-  return `<div class="sr ${on?'on':''}"><div>${s[0]}<small>${on?'Open':'Closed'} · ${txt}</small></div><div class="trk">${segs}<span class="now"></span></div></div>`}).join('');
- $('sax').innerHTML=[0,24,48,72,96].map(k=>`<span>${k?ukt.format(ds[k]):'Now'}</span>`).join('');
- const now=ds[0],op=S.filter(s=>isOpen(now,s)).map(s=>s[0]);
- $('sesnow').textContent=!mkt(now)?'The market is closed for the weekend.':op.includes('London')&&op.includes('New York')?'London and New York are both open: the busiest time for gold.':op.length?`${op.join(' and ')} ${op.length>1?'are':'is'} open now.`:'Quiet hours: no major session is open.';
-};
-ses();setInterval(ses,60000);
 
 // TradingView widgets, loaded when the Tools tab opens
 const tv=(id,src,cfg)=>{const box=$(id);if(box.dataset.l)return;box.dataset.l='1';
@@ -761,15 +622,16 @@ const tv=(id,src,cfg)=>{const box=$(id);if(box.dataset.l)return;box.dataset.l='1
  const sc=document.createElement('script');sc.src='https://s3.tradingview.com/external-embedding/'+src;sc.async=true;sc.textContent=JSON.stringify(cfg);
  sc.onerror=()=>{box.innerHTML='<p>This live widget couldn’t load here. Open JoinAuryx.com to see it.</p>'};box.firstChild.appendChild(sc)};
 const loadTools=()=>{
- tv('tvchart','embed-widget-advanced-chart.js',{autosize:true,symbol:'OANDA:XAUUSD',interval:'15',timezone:'Europe/London',theme:'dark',style:'1',locale:'en',allow_symbol_change:true,hide_side_toolbar:true,backgroundColor:'rgba(11,7,16,1)',support_host:'https://www.tradingview.com'});
+ if($('tvchart'))tv('tvchart','embed-widget-advanced-chart.js',{autosize:true,symbol:'OANDA:XAUUSD',interval:'15',timezone:'Europe/London',theme:'dark',style:'1',locale:'en',allow_symbol_change:true,hide_side_toolbar:true,backgroundColor:'rgba(11,7,16,1)',support_host:'https://www.tradingview.com'});
+ if(newsList&&$('ff'))drawNews(newsList);
  loadNews();
- if(!fxLive)fetch('https://api.frankfurter.app/latest?from=GBP&to=USD').then(r=>r.json()).then(d=>{const r=+d?.rates?.USD;if(r>0.5&&r<3){fx=r;fxLive=true;calc()}}).catch(()=>{});
+ AX.onToolsOpen&&AX.onToolsOpen();
 };
 
 // Forex Factory news (USD, high and medium impact), cached for an hour
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ukd=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long',day:'numeric',month:'short'});
-let newsDone=false;
+let newsDone=false,newsList=null;
 let nbList=null,nbTimer=null;
 const cd=ms=>{const m=Math.max(0,Math.round(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;return d?`${d}d ${h}h`:h?`${h}h ${mm}m`:`${mm}m`};
 const banner=list=>{nbList=list;const tick=()=>{const now=Date.now(),nb=$('nb');
@@ -781,6 +643,7 @@ const banner=list=>{nbList=list;const tick=()=>{const now=Date.now(),nb=$('nb');
  $('nbc').textContent=left<=0?'Now':'in '+cd(left)};
  tick();clearInterval(nbTimer);nbTimer=setInterval(tick,30000)};
 const drawNews=list=>{
+ newsList=list;if(!$('ff')){banner(list);return}
  const now=Date.now(),ev=list.filter(e=>e.country==='USD'&&(e.impact==='High'||e.impact==='Medium')).map(e=>({...e,t:new Date(e.date)})).filter(e=>!isNaN(e.t)).sort((a,b)=>a.t-b.t);
  if(!ev.length){$('ff').innerHTML='<p class="note">No high or medium impact US news left this week.</p>';return}
  const nx=ev.find(e=>e.t>=now);let day='',h='';
@@ -790,7 +653,7 @@ const drawNews=list=>{
  $('ff').innerHTML=h;
  banner(list);
 };
-const newsFallback=()=>{$('ff').innerHTML='<p class="note">Couldn’t reach Forex Factory right now, so here’s the TradingView calendar instead.</p>';$('tvcal').hidden=false;
+const newsFallback=()=>{if(!$('ff'))return;$('ff').innerHTML='<p class="note">Couldn’t reach Forex Factory right now, so here’s the TradingView calendar instead.</p>';$('tvcal').hidden=false;
  tv('tvcal','embed-widget-events.js',{colorTheme:'dark',isTransparent:true,width:'100%',height:'100%',locale:'en',importanceFilter:'0,1',countryFilter:'us'})};
 const loadNews=async()=>{if(newsDone)return;newsDone=true;
  let c=null;try{c=JSON.parse(localStorage.getItem('auryx-ff')||'null')}catch(e){}
@@ -821,38 +684,6 @@ const gl=[
  ['BTC and NAS100','Bitcoin and the Nasdaq 100 US stock index. We signal these too.']
 ];
 $('gl').innerHTML=gl.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('');
-
-// trading journal, stored on this device only
-const JK='auryx-journal',MN={xau:'Gold',btc:'Bitcoin',nas:'Nasdaq'};let J=[];
-try{J=JSON.parse(localStorage.getItem(JK)||'[]');if(!Array.isArray(J))J=[]}catch(e){J=[]}
-const saveJ=()=>{try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}};
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const sm=n=>(n<0?'−':'+')+fm(Math.abs(n));
-const jpl=()=>{const m=M[$('jm').value],e=parseFloat($('je').value),x=parseFloat($('jx').value),l=+$('jl').value||0;
- if(!ok(e)||!ok(x)||!(l>0))return null;return ($('jd').value==='buy'?x-e:e-x)*m.val*l};
-const jprev=()=>{const p=jpl();$('jpl').innerHTML=p==null?'':`This trade: <span class="${p>=0?'up':'dn'}">${sm(p)}</span>`};
-['jm','jd','je','jx','jl'].forEach(id=>$(id).addEventListener('input',jprev));
-$('jdt').value=today();
-const renderJ=()=>{
- const n=J.length,wins=J.filter(t=>t.pl>0),loss=J.filter(t=>t.pl<0),tot=J.reduce((a,t)=>a+t.pl,0);
- const days={};J.forEach(t=>{days[t.dt]=(days[t.dt]||0)+t.pl});const bd=Object.entries(days).sort((a,b)=>b[1]-a[1])[0];
- const fdt=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
- const best=n?J.reduce((a,t)=>t.pl>a.pl?t:a):null;
- $('jstats').innerHTML=n?[
-  [n,'trades logged',''],[Math.round(wins.length/n*100)+'%','win rate',''],[sm(tot),'total profit',tot>=0?'up':'dn'],
-  [sm(best.pl),'best trade',best.pl>=0?'up':'dn'],[bd?sm(bd[1]):'–',bd?'best day · '+fdt(bd[0]):'best day',bd&&bd[1]>=0?'up':'dn'],
-  [wins.length?sm(wins.reduce((a,t)=>a+t.pl,0)/wins.length):'–','average win','up'],[loss.length?sm(loss.reduce((a,t)=>a+t.pl,0)/loss.length):'–','average loss','dn']
- ].map(([v,l,c])=>`<div><b class="${c}">${v}</b><span>${l}</span></div>`).join(''):'<div style="grid-column:1/-1"><span>No trades yet. Add your first one above.</span></div>';
- $('jlist').innerHTML=[...J].sort((a,b)=>b.dt.localeCompare(a.dt)||b.id-a.id).map(t=>`<div class="je"><div><b>${MN[t.m]||''} ${t.d==='buy'?'buy':'sell'} · ${(+t.l).toFixed(2)}</b><small>${fdt(t.dt)} · ${t.e} → ${t.x}${t.n?' · '+esc(t.n):''}</small></div><span class="v ${t.pl>=0?'up':'dn'}">${sm(t.pl)}</span><button type="button" data-del="${t.id}" aria-label="Delete trade">×</button></div>`).join('');
- const cl=$('jclear');cl.hidden=!n;cl.classList.remove('sure');cl.textContent='Delete all trades';
-};
-$('jform').addEventListener('submit',ev=>{ev.preventDefault();const p=jpl();
- if(p==null){$('jpl').innerHTML='<span class="dn">Add an entry price, exit price and lot size first.</span>';return}
- J.push({id:Date.now(),m:$('jm').value,d:$('jd').value,e:$('je').value,x:$('jx').value,l:+$('jl').value,dt:$('jdt').value||today(),n:$('jn').value.trim(),pl:p});
- saveJ();renderJ();['je','jx','jn'].forEach(id=>{$(id).value=''});$('jpl').innerHTML='<span class="up">Trade added.</span>'});
-$('jlist').addEventListener('click',ev=>{const b=ev.target.closest('[data-del]');if(!b)return;J=J.filter(t=>String(t.id)!==b.dataset.del);saveJ();renderJ()});
-$('jclear').addEventListener('click',()=>{const cl=$('jclear');if(!cl.classList.contains('sure')){cl.classList.add('sure');cl.textContent='Tap again to delete everything';return}J=[];saveJ();renderJ()});
-renderJ();
 
 // learn quiz
 const QZ=[
@@ -902,6 +733,44 @@ rv.forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=((i%4)*0.08)+'s
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 rv.forEach(e=>io.observe(e));
 
+
+// members-only tools: Telegram login, checked against the VIP group by the sign-up bot
+const GATE='https://auryx-signup-production.up.railway.app',TK='auryx-tg';
+const AX={$,esc,ukt};
+let toolsReady=false,toolsBusy=false,curTab='home';
+const gmsg=t=>document.querySelectorAll('[data-gmsg]').forEach(e=>{e.textContent=t});
+const tgBtn=()=>document.querySelectorAll('.gate.on [data-tg]').forEach(box=>{if(box.dataset.l)return;box.dataset.l='1';
+ const sc=document.createElement('script');sc.async=true;sc.src='https://telegram.org/js/telegram-widget.js?22';
+ sc.dataset.telegramLogin='auryxsignupbot';sc.dataset.size='large';sc.dataset.radius='14';sc.dataset.onauth='auryxAuth(user)';
+ sc.onerror=()=>{box.dataset.l='';gmsg('The Telegram login button couldn’t load. Check your connection and try again.')};box.appendChild(sc)});
+const unlock=async()=>{
+ if(toolsReady||toolsBusy)return;let tk=null;try{tk=localStorage.getItem(TK)}catch(e){}
+ if(!tk){tgBtn();return}
+ toolsBusy=true;gmsg('Checking your VIP membership…');
+ try{
+  const r=await fetch(GATE+'/tools',{headers:{Authorization:'Bearer '+tk},cache:'no-store'});const d=await r.json().catch(()=>({}));
+  if(r.ok&&d.js){
+   $('gate-tools').insertAdjacentHTML('afterend',d.tools);$('gate-journal').insertAdjacentHTML('afterend',d.journal);
+   $('gate-tools').remove();$('gate-journal').remove();
+   new Function('AX',d.js)(AX);toolsReady=true;gmsg('');
+   document.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('on',e.dataset.v===curTab));
+   if(curTab==='tools')loadTools();
+  }else{
+   if(r.status===401||r.status===403){try{localStorage.removeItem(TK)}catch(e){}}
+   gmsg(d.message||'Please log in with Telegram.');tgBtn();
+  }
+ }catch(e){gmsg('Couldn’t reach the member check. Please try again in a minute.')}
+ toolsBusy=false;
+};
+window.auryxAuth=async user=>{
+ gmsg('Checking your VIP membership…');
+ try{
+  const r=await fetch(GATE+'/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(user)});const d=await r.json().catch(()=>({}));
+  if(r.ok&&d.token){try{localStorage.setItem(TK,d.token)}catch(e){}unlock()}
+  else gmsg(d.message||'Something went wrong. Please try again.');
+ }catch(e){gmsg('Couldn’t reach the member check. Please try again in a minute.')}
+};
+
 // tabbed sections
 const order=['home','join','signals','tools','journal','learn'];
 const names={home:'Home',join:'Join VIP',signals:'Signals',tools:'Tools',journal:'Journal',learn:'Learn'};
@@ -910,7 +779,8 @@ tb.innerHTML=order.map(v=>`<a href="#${v}" data-t="${v}">${names[v]}</a>`).join(
 const show=()=>{
  let v=location.hash.slice(1),target=null;
  if(!order.includes(v)){const el=v&&document.getElementById(v);if(el&&el.dataset.v){target=el;v=el.dataset.v}else v='home'}
- document.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('on',e.dataset.v===v));
+ curTab=v;document.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('on',e.dataset.v===v));
+ if(v==='tools'||v==='journal')unlock();
  tb.querySelectorAll('a').forEach(a=>{const on=a.dataset.t===v;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');tb.scrollLeft=a.offsetLeft-tb.clientWidth/2+a.clientWidth/2}else a.removeAttribute('aria-current')});
  const i=order.indexOf(v),pr=order[i-1],nx=order[i+1];
  pn.innerHTML=(pr?`<a class="btn o" href="#${pr}">← ${names[pr]}</a>`:'<span></span>')+(nx?`<a class="btn p" href="#${nx}">${names[nx]} →</a>`:'');
