@@ -99,6 +99,46 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 <div class="tick" aria-hidden="true" data-v="home"><div id="tick"></div></div>
 
 <style>
+.an{padding:56px 0}
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.at{position:relative;height:230px;border-radius:22px;border:1px solid var(--line);background:radial-gradient(80% 80% at 50% 100%,#24104a,#120a1c 70%);overflow:hidden;padding:18px}
+.at h3{font-size:15px;color:var(--mute);font-family:Inter;font-weight:600;margin:0;position:relative;z-index:1}
+.at svg.ln{position:absolute;left:0;bottom:0;width:100%;height:170px}
+.toast{position:absolute;left:18px;right:18px;top:96px;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:#1b1328;border:1px solid var(--line);font-size:15px;font-weight:600;opacity:0;animation:toast 6s infinite}
+.toast i{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
+.toast small{margin-left:auto;color:var(--mute);font-weight:500;font-size:12px}
+@keyframes toast{0%{opacity:0;transform:translateY(24px) scale(.96)}8%,30%{opacity:1;transform:none}38%,100%{opacity:0;transform:translateY(-18px)}}
+.coin{width:112px;height:112px;margin:26px auto 10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#e8c15a 40%,#9a7420);display:grid;place-items:center;font-family:Unbounded;font-weight:700;color:#5a4110;font-size:24px;box-shadow:0 0 44px rgba(232,193,90,.45);animation:spin 3.2s linear infinite}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.cap{text-align:center;color:var(--gold);font-family:Unbounded;font-size:14px}
+.eq{position:absolute;left:18px;right:18px;bottom:18px;height:140px;display:flex;align-items:flex-end;gap:6px}
+.eq span{flex:1;height:100%;border-radius:4px 4px 0 0;background:var(--p);transform-origin:bottom;animation:eq 1.2s ease-in-out infinite alternate}
+.eq span:nth-child(3n){background:#7ee0a4}.eq span:nth-child(4n){background:#ff8aa8}
+@keyframes eq{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+.an .src{color:var(--mute);font-size:13px;margin-top:14px}
+</style>
+<section class="an" data-v="home" aria-hidden="true"><div class="w">
+  <div class="ag">
+    <div class="at"><h3>Gold climbing</h3>
+      <svg class="ln" viewBox="0 0 300 170" preserveAspectRatio="none">
+        <defs><linearGradient id="lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8b3dff" stop-opacity=".5"/><stop offset="1" stop-color="#8b3dff" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 140L30 128L55 136L85 106L110 114L140 84L165 92L195 62L220 70L250 40L275 48L300 22V170H0Z" fill="url(#lg)"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.2;.7;.95;1" dur="4s" repeatCount="indefinite"/></path>
+        <path id="lnp" d="M0 140L30 128L55 136L85 106L110 114L140 84L165 92L195 62L220 70L250 40L275 48L300 22" fill="none" stroke="#b98bff" stroke-width="3" stroke-linejoin="round" pathLength="100" stroke-dasharray="100"><animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;.7;.95;1" dur="4s" repeatCount="indefinite"/></path>
+        <circle r="6" fill="#e8c15a"><animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;.7;.95;1" calcMode="linear"><mpath href="#lnp"/></animateMotion></circle>
+      </svg>
+    </div>
+    <div class="at"><h3>On your phone</h3>
+      <div class="toast" style="color:#7ee0a4"><i></i><span style="color:var(--ink)">New signal: Buy XAUUSD</span><small>now</small></div>
+      <div class="toast" style="color:#e8c15a;animation-delay:2s"><i></i><span style="color:var(--ink)">Move SL to breakeven</span><small>now</small></div>
+      <div class="toast" style="color:#b98bff;animation-delay:4s"><i></i><span style="color:var(--ink)">TP1 reached</span><small>now</small></div>
+    </div>
+    <div class="at"><h3>Trading gold</h3><div class="coin">XAU</div><div class="cap">XAUUSD</div></div>
+    <div class="at"><h3>Market moving</h3><div class="eq" id="eq"></div></div>
+  </div>
+  <p class="src">Animated illustrations, not real trades.</p>
+</div></section>
+
+<style>
 #offer{background:var(--band)}
 .lead{color:var(--mute);font-size:18px;max-width:40em;margin:0 0 36px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
@@ -346,6 +386,9 @@ let cur=lo0-4,hi=cur,low=lo0;
 const draw=()=>{const top=Math.min(lo0,cur),h=Math.max(3,Math.abs(cur-lo0));lb.setAttribute('y',top);lb.setAttribute('height',h);lw.setAttribute('y1',hi-4);lw.setAttribute('y2',low+4)};
 draw();
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{cur=Math.max(lo0-34,Math.min(lo0+10,cur+(Math.random()-.58)*6));hi=Math.min(hi,cur);low=Math.max(low,cur);draw()},450);
+
+// equalizer bars
+document.getElementById('eq').innerHTML=Array.from({length:16},(_,i)=>`<span style="animation-delay:-${((i*0.37)%1.2).toFixed(2)}s;animation-duration:${(0.8+(i*0.23)%0.9).toFixed(2)}s"></span>`).join('');
 
 // ticker
 const items=['<b>XAUUSD</b> signals','<b>BTCUSD</b> calls','<b>NAS100</b> calls','6 traders','Free VIP','Live signals topic','Copy-trading guide','Layering and breakeven','£100 = 0.01 lot','Tutorial videos','Open community on Telegram'];
