@@ -55,7 +55,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 </div>
 <div class="tabs" id="tabs" role="navigation" aria-label="Sections"></div></nav>
 <style>
-.tape{height:46px;overflow:hidden;border-bottom:1px solid var(--line);background:#0f0917}.tape p{display:none}
+.tape{height:46px;overflow:hidden;color-scheme:dark;border-bottom:1px solid var(--line);background:#0f0917}.tape p{display:none}
 .nbw{padding-top:14px}.nb{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:#1b1328;border:1px solid var(--line);text-decoration:none;font-size:15px}
 .nb[hidden]{display:none}.nb i{width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none;animation:blink 1.6s ease-in-out infinite}
 .nb b{color:var(--ink)}.nb span{color:var(--mute)}.nb em{margin-left:auto;font-style:normal;font-weight:700;color:var(--gold);white-space:nowrap}
@@ -887,7 +887,7 @@ const show=()=>{
  if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));else window.scrollTo(0,0);
 };
 addEventListener('hashchange',show);show();
-tv('tape','embed-widget-ticker-tape.js',{symbols:[{proName:'OANDA:XAUUSD',title:'Gold'},{proName:'BITSTAMP:BTCUSD',title:'Bitcoin'},{proName:'OANDA:NAS100USD',title:'Nasdaq 100'}],showSymbolLogo:true,isTransparent:true,displayMode:'adaptive',colorTheme:'dark',locale:'en'});
+tv('tape','embed-widget-ticker-tape.js',{symbols:[{proName:'OANDA:XAUUSD',title:'Gold'},{proName:'BITSTAMP:BTCUSD',title:'Bitcoin'},{proName:'OANDA:NAS100USD',title:'Nasdaq 100'}],showSymbolLogo:true,isTransparent:false,displayMode:'compact',colorTheme:'dark',locale:'en'});
 loadNews();
 }
 </script>
