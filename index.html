@@ -62,6 +62,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .nb.hot{border-color:#ff5a78;background:#2a0f1a}.nb.hot i{background:#ff5a78}.nb.hot em{color:#ff8aa8}
 </style>
 <div class="tape" id="tape" aria-label="Live prices"></div>
+<div class="refbar" id="refbar" hidden></div>
 <div class="w nbw" data-v="home"><a class="nb" id="nb" href="#tools" hidden><i></i><div><b id="nbt"></b><br><span id="nbs"></span></div><em id="nbc"></em></a></div>
 
 <style>
@@ -94,7 +95,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
     <p>Gold, Bitcoin and Nasdaq signals from six traders, clear copy-trading guides and a community that helps you get set up properly, all on Telegram. <b style="color:var(--ink)">VIP costs nothing</b>: just register with PU Prime through our link.</p>
     <div class="ctas">
       <a class="btn p" href="https://t.me/+P2L1n_zxEkdlOGM8" data-free><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8L18 6.6c.4-.3-.1-.5-.6-.2L6.8 13.1 2.2 11.7c-1-.3-1-1 .2-1.5L20.6 3.2c.8-.3 1.6.2 1.3 1.1Z"/></svg>Join our open community</a>
-      <a class="btn o" href="https://t.me/auryxsignupbot">Get VIP access</a>
+      <a class="btn o" href="#signup" data-vip>Get VIP access</a>
     </div>
     <div class="stats">
       <div><b>1000s</b><span>of members</span></div>
@@ -221,6 +222,34 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .dep div{border:1px solid var(--line);border-radius:18px;padding:18px}.dep b{display:block;font-family:Unbounded;font-size:28px}.dep span{color:var(--mute);font-size:14px}.dep .rec{border-color:var(--p);background:#1b1030}.dep .rec b{color:var(--p2)}
 @media(max-width:820px){.fr{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+#signup{background:var(--band)}
+.imp{display:flex;gap:14px;align-items:flex-start;margin:0 0 24px;padding:18px 20px;border-radius:18px;border:2px solid var(--gold);background:rgba(255,196,0,.08);max-width:46em}
+.imp i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#120a1c;font:800 18px/30px Unbounded;text-align:center;font-style:normal}
+.imp p{margin:0;font-size:16px}.imp b{color:var(--ink)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.who button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:20px;border:2px solid var(--line);background:var(--bg);transition:transform .2s,border-color .2s,background .2s;position:relative;overflow:hidden}
+.who button:hover{transform:translateY(-2px);border-color:var(--p2)}.who button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.who b{font-family:Unbounded;font-size:22px}.who span{color:var(--mute);font-size:14px}.who em{font-style:normal;color:var(--p2);font-weight:600;margin-top:8px}
+.who button[aria-pressed="true"]{background:var(--p);border-color:var(--gold)}.who button[aria-pressed="true"] span,.who button[aria-pressed="true"] em{color:#efe4ff}
+.who button[aria-pressed="true"]::before{content:"✓";position:absolute;top:14px;right:16px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#120a1c;font:800 15px/28px Inter;text-align:center}
+.who .none{border-style:dashed}
+.picked{margin-top:22px;padding:22px;border-radius:22px;border:2px solid var(--p);background:#160d24}
+.picked h3{margin:0 0 6px}.picked ol{margin:14px 0 0;padding-left:22px;display:grid;gap:12px}.picked li p{margin:2px 0 8px;color:var(--mute);font-size:15px}
+.picked .chg{background:none;border:0;color:var(--p2);font:600 15px Inter;text-decoration:underline;cursor:pointer;padding:8px 0;margin-top:6px}
+.flash{animation:flash 1.2s ease 2}@keyframes flash{50%{box-shadow:0 0 0 6px var(--gold)}}
+.refbar{display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 16px;background:#1b1328;border-bottom:1px solid #3a2a52;font-size:14px}
+.refbar b{color:var(--gold)}.refbar a{color:var(--p2);font-weight:600}
+.tip{margin-top:24px;color:var(--mute);font-size:15px;max-width:44em}
+</style>
+<section id="signup" data-v="join"><div class="w">
+  <h2>Step 1: Who sent you?</h2>
+  <div class="imp"><i>!</i><p><b>Do this before anything else.</b> Your PU Prime account has to be opened with the link of the person who sent you. That's how your account gets linked to Auryx and approved for VIP. If you register without it, you'll have to transfer your account before you're approved.</p></div>
+  <div class="who" id="who" role="group" aria-label="Who sent you"></div>
+  <div class="picked" id="picked" hidden></div>
+  <p class="tip">Not sure who sent you? Ask the person who shared Auryx with you before you register. Already have a PU Prime account? Don't make a new one: see "Already with PU Prime?" below.</p>
+</div></section>
+
 <section id="free" data-v="join"><div class="w fr">
   <div>
     <h2>VIP is free</h2>
@@ -233,13 +262,13 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
   <div class="price">
     <div class="big">£0 <small>/ month</small></div>
     <ul><li>All signals from all six traders</li><li>Live Auryx signals topic</li><li>Copy-trading, layering and breakeven guides</li><li>Lot size and risk guide</li><li>Tutorial videos and admin help</li></ul>
-    <div class="ctas" style="margin-top:24px"><a class="btn p" href="https://t.me/auryxsignupbot">Claim free VIP</a></div>
+    <div class="ctas" style="margin-top:24px"><a class="btn p" href="#signup" data-vip>Claim free VIP</a></div>
   </div>
 </div></section>
 
 <style>
-#join{background:var(--p);color:#fff}
-#join .lead{color:#efe4ff}
+#howto{background:var(--p);color:#fff}
+#howto .lead{color:#efe4ff}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .steps li{background:rgba(11,7,16,.28);border-radius:18px;padding:22px;counter-increment:s}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--p);font-family:Unbounded;font-weight:700;margin-bottom:14px}
@@ -251,42 +280,28 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .refs a:hover{background:#2a1846;transform:translateY(-2px)}.refs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .refs small{font-family:Inter;font-size:12px;color:var(--p2);margin-top:2px}
 .refs a.def{background:#8b3dff;border-color:#8b3dff}.refs a.def small{color:#efe4ff}
-#join .ctas{margin-top:32px}#join .btn.p{background:#0b0710}#join .btn.o{border-color:#fff;color:#fff}
+#howto .ctas{margin-top:32px}#howto .btn.p{background:#0b0710}#howto .btn.o{border-color:#fff;color:#fff}
 </style>
-<section id="join" data-v="join"><div class="w">
+<section id="howto" data-v="join"><div class="w">
   <h2>How to join VIP</h2>
   <p class="lead">The sign-up bot walks you through it with tutorial videos. Here's what to expect.</p>
   <ol class="steps" id="steps"></ol>
   <div class="ref">
-    <h3>Who sent you?</h3>
-    <p>Register on PU Prime with your referrer's link so you're set up under the right person. Nobody sent you? Use Anitan's link.</p>
-    <a class="btn p" href="#signup" style="background:var(--p)">Choose who you're signing up with</a>
+    <h3>Picked who sent you?</h3>
+    <p id="refnote">You haven't picked who sent you yet. Do that first so your account is linked to the right person.</p>
+    <a class="btn p" href="#signup" style="background:var(--p)">Pick who sent you</a>
   </div>
   <div class="ref">
     <h3>Already with PU Prime?</h3>
     <p style="margin:0">You don't need a new account. Message the sign-up bot and choose transfer: it sends you the transfer guide, and an admin gives you the partner code to move your account across. Once it's done you get the same VIP invite.</p>
   </div>
   <div class="ctas">
-    <a class="btn p" href="https://t.me/auryxsignupbot">Start with @auryxsignupbot</a>
+    <a class="btn p" href="#signup" data-vip>Start with @auryxsignupbot</a>
     <a class="btn o" href="https://t.me/+P2L1n_zxEkdlOGM8" data-free>Join our open community first</a>
   </div>
 </div></section>
 
-<style>
-#signup{background:var(--band)}
-.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.who a{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--bg);text-decoration:none;transition:transform .2s,border-color .2s}
-.who a:hover{transform:translateY(-2px);border-color:var(--p2)}.who a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.who b{font-family:Unbounded;font-size:22px}.who span{color:var(--mute);font-size:14px}.who em{font-style:normal;color:var(--p2);font-weight:600;margin-top:8px}
-.who a.def{background:var(--p);border-color:var(--p)}.who a.def span,.who a.def em{color:#efe4ff}
-.tip{margin-top:24px;color:var(--mute);font-size:15px;max-width:44em}
-</style>
-<section id="signup" data-v="join"><div class="w">
-  <h2>Who are you signing up with?</h2>
-  <p class="lead">Pick the person who sent you and register on PU Prime with their link, so you're set up under the right person. Nobody sent you? Sign up with Anitan.</p>
-  <div class="who" id="who"></div>
-  <p class="tip">Not sure who sent you? Ask the person who shared Auryx with you, or message @auryxsignupbot. Already have a PU Prime account? Don't make a new one: see "Already with PU Prime?" above.</p>
-</div></section>
+
 
 
 <style>
@@ -523,9 +538,6 @@ section h2::after{content:"";display:block;width:64px;height:4px;border-radius:2
 .steps li::before{animation:num 5s ease-in-out infinite}
 .steps li:nth-child(2)::before{animation-delay:1s}.steps li:nth-child(3)::before{animation-delay:2s}.steps li:nth-child(4)::before{animation-delay:3s}.steps li:nth-child(5)::before{animation-delay:4s}
 @keyframes num{0%,20%,100%{transform:none;box-shadow:none}8%{transform:scale(1.25);box-shadow:0 0 0 6px rgba(255,255,255,.25)}}
-.who a{position:relative;overflow:hidden}
-.who a::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 4s ease-in-out infinite;pointer-events:none}
-.who a:nth-child(2)::after{animation-delay:.4s}.who a:nth-child(3)::after{animation-delay:.8s}.who a:nth-child(4)::after{animation-delay:1.2s}.who a:nth-child(5)::after{animation-delay:1.6s}.who a:nth-child(6)::after{animation-delay:2s}
 @keyframes sweep{0%{transform:translateX(-100%)}40%,100%{transform:translateX(100%)}}
 .who em{display:inline-block;animation:nudge 1.4s ease-in-out infinite}@keyframes nudge{50%{transform:translateX(5px)}}
 .bar i{transform-origin:left;background:linear-gradient(90deg,var(--p),var(--p2),var(--p));background-size:250% 100%;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both,shine 3s linear 1.2s infinite}
@@ -583,8 +595,9 @@ const trs=['AMEX','PBR','YFX','ZFX','AnitanFX','AFX'];
 document.getElementById('trs').innerHTML=trs.map(n=>`<div class="t"><div class="av">${n.slice(0,2)}</div><b>${n}</b><small>Gold · BTC · NAS</small></div>`).join('');
 
 const steps=[
- ['Message the sign-up bot','Open @auryxsignupbot and tell it who referred you, so you get the right link.'],
- ['Register on PU Prime','Pick who sent you further down this page, register with their link and verify your account.'],
+ ['Pick who sent you','Choose the person who sent you at the top of this page. This links your account to them.'],
+ ['Register on PU Prime','Open PU Prime with their link, register and verify your account.'],
+ ['Message the sign-up bot','Open @auryxsignupbot from the same place, so it already knows who sent you.'],
  ['Fund your account','Deposit at least £50 (we recommend £200+). Use the lot size guide to plan your risk.'],
  ['Install MetaTrader 5','Log in and add the XAUUSD.s chart, as shown in the tutorial video.'],
  ['Get approved and invited','An admin checks your sign-up and sends your VIP invite.']
@@ -592,9 +605,27 @@ const steps=[
 document.getElementById('steps').innerHTML=steps.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join('');
 
 const refs=[
- ['Anitan','anitanfx',1],['ABFX','DnAWw9E6'],['Sellz','7VthZDA1'],['Yz','itzyzyz'],['Kaisess','E5ZvP5qz'],['Tekz','owanR0kY'],['KM','wjCHj790']
+ ['ABFX','DnAWw9E6','abfx'],['Sellz','7VthZDA1','sellzfx'],['Yz','itzyzyz','yz'],['Kaisess','E5ZvP5qz','kaisess'],['Tekz','owanR0kY','tekz'],['KM','wjCHj790','km'],['Anitan','anitanfx','anitanfx']
 ];
-document.getElementById('who').innerHTML=refs.map(([n,c,d])=>`<a class="${d?'def':''}" href="https://puvip.co/la-partners/${c}" rel="noopener"><b>${n}</b><span>${d?'Sent by Anitan, or nobody sent you':'Sent by '+n}</span><em>Sign up with ${n} →</em></a>`).join('');
+const BOT='https://t.me/auryxsignupbot',PU='https://puvip.co/la-partners/';
+let ref=null;try{ref=localStorage.getItem('auryx-ref')}catch(e){}
+const qp=new URLSearchParams(location.search).get('ref');
+if(qp){const m=refs.find(r=>r[2]===qp.toLowerCase()||r[0].toLowerCase()===qp.toLowerCase());if(m){ref=m[2];try{localStorage.setItem('auryx-ref',ref)}catch(e){}}}
+const who=document.getElementById('who'),picked=document.getElementById('picked'),refbar=document.getElementById('refbar'),refnote=document.getElementById('refnote');
+const drawRef=()=>{
+ const r=refs.find(x=>x[2]===ref);
+ who.innerHTML=refs.map(([n,c,k])=>{const none=k==='anitanfx';return `<button type="button" data-k="${k}" class="${none?'none':''}" aria-pressed="${k===ref}"><b>${n}</b><span>${none?'Anitan sent me, or nobody did':n+' sent me'}</span><em>${k===ref?'Selected':'This is who sent me →'}</em></button>`}).join('');
+ if(!r){picked.hidden=true;refbar.hidden=true;refnote.textContent="You haven't picked who sent you yet. Do that first so your account is linked to the right person.";return}
+ const [n,c,k]=r;
+ picked.hidden=false;
+ picked.innerHTML=`<h3>You're signing up with ${n}</h3><ol><li><b>Register on PU Prime with ${n}'s link</b><p>Use this exact link. Don't search for PU Prime yourself.</p><a class="btn p" href="${PU+c}" rel="noopener">Open PU Prime (${n}'s link)</a></li><li><b>Message the sign-up bot</b><p>It already knows ${n} sent you, and walks you through funding, MT5 and getting approved.</p><a class="btn o" href="${BOT}?start=${k}">Open @auryxsignupbot</a></li></ol><button type="button" class="chg" data-chg>Wrong person? Change who sent you</button>`;
+ refbar.hidden=false;refbar.innerHTML=`<span>Signing up with <b>${n}</b></span><a href="#signup">Change</a>`;
+ refnote.textContent=`You're signing up with ${n}. Use ${n}'s link when you register.`;
+};
+who.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;ref=b.dataset.k;try{localStorage.setItem('auryx-ref',ref)}catch(x){}drawRef();picked.scrollIntoView({behavior:'smooth',block:'nearest'});picked.querySelector('a')?.focus({preventScroll:true})});
+picked.addEventListener('click',e=>{if(!e.target.closest('[data-chg]'))return;ref=null;try{localStorage.removeItem('auryx-ref')}catch(x){}drawRef();who.querySelector('button')?.focus()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-vip]');if(!a)return;if(ref){e.preventDefault();location.href=BOT+'?start='+ref}else{setTimeout(()=>{who.classList.remove('flash');void who.offsetWidth;who.classList.add('flash')},350)}});
+drawRef();
 
 const acc=[200,500,1000,2000,5000];
 document.getElementById('rows').innerHTML=acc.map(a=>`<div class="row"><span>£${a.toLocaleString('en-GB')}</span><div class="bar"><i style="width:${a/50}%"></i></div><span>${(a/10000).toFixed(2)}</span></div>`).join('');
