@@ -43,8 +43,8 @@ nav .w{display:flex;align-items:center;justify-content:space-between;height:64px
 .logo{display:flex;align-items:center;gap:10px;font-family:Unbounded;font-weight:700;text-decoration:none;font-size:18px}
 nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .tabs{display:flex;gap:4px;max-width:720px;margin:0 auto 10px;padding:4px;border-radius:999px;background:#140d1d;border:1px solid var(--line)}
-@media(max-width:760px){.tabs{margin:0 12px 10px}}
-.tabs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:42px;padding:0 6px;border-radius:999px;text-decoration:none;color:var(--mute);font-size:15px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
+@media(max-width:760px){.tabs{margin:0 8px 10px}}@media(max-width:400px){.tabs a{font-size:13px;padding:0 2px}}
+.tabs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:42px;padding:0 4px;border-radius:999px;text-decoration:none;color:var(--mute);font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
 .tabs a:hover{color:var(--ink)}
 .tabs a.on{background:var(--p);color:#fff;box-shadow:0 4px 18px rgba(139,61,255,.45)}.tabs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 [data-v]:not(.on){display:none}
@@ -54,6 +54,15 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
   <a class="btn p" href="https://t.me/+P2L1n_zxEkdlOGM8" data-free>Open community</a>
 </div>
 <div class="tabs" id="tabs" role="navigation" aria-label="Sections"></div></nav>
+<style>
+.tape{height:46px;overflow:hidden;border-bottom:1px solid var(--line);background:#0f0917}.tape p{display:none}
+.nbw{padding-top:14px}.nb{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:#1b1328;border:1px solid var(--line);text-decoration:none;font-size:15px}
+.nb[hidden]{display:none}.nb i{width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none;animation:blink 1.6s ease-in-out infinite}
+.nb b{color:var(--ink)}.nb span{color:var(--mute)}.nb em{margin-left:auto;font-style:normal;font-weight:700;color:var(--gold);white-space:nowrap}
+.nb.hot{border-color:#ff5a78;background:#2a0f1a}.nb.hot i{background:#ff5a78}.nb.hot em{color:#ff8aa8}
+</style>
+<div class="tape" id="tape" aria-label="Live prices"></div>
+<div class="w nbw" data-v="home"><a class="nb" id="nb" href="#tools" hidden><i></i><div><b id="nbt"></b><br><span id="nbs"></span></div><em id="nbc"></em></a></div>
 
 <style>
 .hero{padding:56px 0 64px;background:radial-gradient(60% 70% at 80% 40%,#2a1250 0,transparent 70%)}
@@ -422,6 +431,54 @@ summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:fl
 summary::after{content:"+";color:var(--p2);font-size:22px;line-height:1}details[open] summary::after{content:"–"}
 details p{color:var(--mute);margin:12px 0 0;max-width:44em}
 </style>
+<style>
+.jf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}.jf .full{grid-column:1/-1}
+.jf label{display:block;font-size:14px;color:var(--mute);margin:10px 0 6px}
+.jf input,.jf select{width:100%;min-height:50px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Inter,sans-serif}
+.jf input:focus-visible,.jf select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.jpl{margin:12px 0 0;font-weight:600}
+.jb{border:0;cursor:pointer;font-family:inherit;margin-top:14px;width:100%;justify-content:center}
+.js{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}
+.js div{border:1px solid var(--line);border-radius:16px;padding:14px;background:#120a1c}.js b{display:block;font-family:Unbounded;font-size:22px}.js span{font-size:13px;color:var(--mute)}
+.jl{display:grid;gap:8px}.je{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:#1b1328;border:1px solid var(--line)}
+.je small{display:block;color:var(--mute);font-size:12px}.je .v{font-weight:700}.je button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--mute);font-size:18px;cursor:pointer}
+.up{color:#7ee0a4}.dn{color:#ff8aa8}
+.jx{background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;min-height:44px;padding:0 18px;font:600 14px Inter,sans-serif;cursor:pointer;margin-top:14px}.jx.sure{border-color:#ff5a78;color:#ff8aa8}
+.qz{display:grid;gap:14px}.qq{border:1px solid var(--line);border-radius:20px;padding:20px;background:#120a1c}
+.qq h3{font-size:16px;line-height:1.35}.qo{display:grid;gap:8px;margin-top:12px}
+.qo button{text-align:left;min-height:48px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.qo button:hover:not(:disabled){border-color:var(--p2)}.qo button:disabled{cursor:default}
+.qo .ok{border-color:#7ee0a4;background:rgba(126,224,164,.12)}.qo .no{border-color:#ff5a78;background:rgba(255,90,120,.12)}
+.qe{margin:10px 0 0;color:var(--mute);font-size:14px}.qe[hidden]{display:none}
+.qs{text-align:center;border-radius:20px;padding:24px;background:linear-gradient(160deg,#21123a,#0b0710);border:1px solid var(--p)}.qs[hidden]{display:none}
+.qs b{display:block;font-family:Unbounded;font-size:32px}.badge{display:inline-block;margin-top:10px;padding:8px 16px;border-radius:999px;background:var(--gold);color:#3a2a05;font-weight:700;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+</style>
+<section id="journal" data-v="journal"><div class="w" style="max-width:900px">
+  <h2>Trading journal</h2>
+  <p class="lead">Log every trade and see how you're really doing. It's saved on this phone only, so it's private to you.</p>
+  <form class="box jf" id="jform" novalidate>
+    <div><label for="jm">Market</label><select id="jm"><option value="xau">Gold</option><option value="btc">Bitcoin</option><option value="nas">Nasdaq</option></select></div>
+    <div><label for="jd">Direction</label><select id="jd"><option value="buy">Buy</option><option value="sell">Sell</option></select></div>
+    <div><label for="je">Entry price</label><input id="je" type="number" inputmode="decimal" step="any" placeholder="e.g. 3654"></div>
+    <div><label for="jx">Exit price</label><input id="jx" type="number" inputmode="decimal" step="any" placeholder="e.g. 3665"></div>
+    <div><label for="jl">Lots</label><input id="jl" type="number" inputmode="decimal" min="0.01" step="0.01" value="0.01"></div>
+    <div><label for="jdt">Date</label><input id="jdt" type="date"></div>
+    <div class="full"><label for="jn">Note (optional)</label><input id="jn" type="text" maxlength="80" placeholder="e.g. AnitanFX signal, hit TP2"></div>
+    <p class="jpl full" id="jpl"></p>
+    <button class="btn p jb full" type="submit">Add trade</button>
+  </form>
+  <div class="js" id="jstats"></div>
+  <div class="jl" id="jlist"></div>
+  <button class="jx" id="jclear" type="button" hidden>Delete all trades</button>
+</div></section>
+
+<section id="quiz" data-v="learn"><div class="w" style="max-width:860px">
+  <h2>Test yourself</h2>
+  <p class="lead">Six quick questions. Get 5 or more right to earn your "Ready to trade" badge.</p>
+  <div class="qz" id="qz"></div>
+  <div class="qs" id="qs" hidden></div>
+</div></section>
+
 <section id="faq" data-v="learn"><div class="w" style="max-width:860px">
   <h2>Questions</h2>
   <div id="faqs"></div>
@@ -682,6 +739,16 @@ const loadTools=()=>{
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ukd=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long',day:'numeric',month:'short'});
 let newsDone=false;
+let nbList=null,nbTimer=null;
+const cd=ms=>{const m=Math.max(0,Math.round(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;return d?`${d}d ${h}h`:h?`${h}h ${mm}m`:`${mm}m`};
+const banner=list=>{nbList=list;const tick=()=>{const now=Date.now(),nb=$('nb');
+ const ev=(nbList||[]).filter(e=>e.country==='USD'&&e.impact==='High').map(e=>({...e,t:new Date(e.date)})).filter(e=>!isNaN(e.t)&&e.t>now-3e5).sort((a,b)=>a.t-b.t);
+ if(!ev.length){nb.hidden=true;return}const e=ev[0],same=ev.filter(x=>+x.t===+e.t).length,left=e.t-now;
+ nb.hidden=false;nb.classList.toggle('hot',left<7.2e6);
+ $('nbt').textContent=left<7.2e6?`Big news soon: ${e.title}${same>1?` + ${same-1} more`:''}`:`Next big news: ${e.title}${same>1?` + ${same-1} more`:''}`;
+ $('nbs').textContent=left<7.2e6?'Trade small or stay out until it’s out.':`${ukd.format(e.t)} at ${ukt.format(e.t)} UK time`;
+ $('nbc').textContent=left<=0?'Now':'in '+cd(left)};
+ tick();clearInterval(nbTimer);nbTimer=setInterval(tick,30000)};
 const drawNews=list=>{
  const now=Date.now(),ev=list.filter(e=>e.country==='USD'&&(e.impact==='High'||e.impact==='Medium')).map(e=>({...e,t:new Date(e.date)})).filter(e=>!isNaN(e.t)).sort((a,b)=>a.t-b.t);
  if(!ev.length){$('ff').innerHTML='<p class="note">No high or medium impact US news left this week.</p>';return}
@@ -690,6 +757,7 @@ const drawNews=list=>{
   const fc=[e.forecast&&'Forecast '+e.forecast,e.previous&&'Previous '+e.previous].filter(Boolean).join(' · ');
   h+=`<div class="fe ${e.impact==='High'?'High':'Medium'}${e.t<now?' past':''}${e===nx?' next':''}"><time>${ukt.format(e.t)}</time><div><b>${esc(e.title)}</b>${fc?`<small>${esc(fc)}</small>`:''}</div><span>${e.impact==='High'?'High':'Medium'}</span></div>`});
  $('ff').innerHTML=h;
+ banner(list);
 };
 const newsFallback=()=>{$('ff').innerHTML='<p class="note">Couldn’t reach Forex Factory right now, so here’s the TradingView calendar instead.</p>';$('tvcal').hidden=false;
  tv('tvcal','embed-widget-events.js',{colorTheme:'dark',isTransparent:true,width:'100%',height:'100%',locale:'en',importanceFilter:'0,1',countryFilter:'us'})};
@@ -723,6 +791,56 @@ const gl=[
 ];
 $('gl').innerHTML=gl.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('');
 
+// trading journal, stored on this device only
+const JK='auryx-journal',MN={xau:'Gold',btc:'Bitcoin',nas:'Nasdaq'};let J=[];
+try{J=JSON.parse(localStorage.getItem(JK)||'[]');if(!Array.isArray(J))J=[]}catch(e){J=[]}
+const saveJ=()=>{try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const sm=n=>(n<0?'−':'+')+fm(Math.abs(n));
+const jpl=()=>{const m=M[$('jm').value],e=parseFloat($('je').value),x=parseFloat($('jx').value),l=+$('jl').value||0;
+ if(!ok(e)||!ok(x)||!(l>0))return null;return ($('jd').value==='buy'?x-e:e-x)*m.val*l};
+const jprev=()=>{const p=jpl();$('jpl').innerHTML=p==null?'':`This trade: <span class="${p>=0?'up':'dn'}">${sm(p)}</span>`};
+['jm','jd','je','jx','jl'].forEach(id=>$(id).addEventListener('input',jprev));
+$('jdt').value=today();
+const renderJ=()=>{
+ const n=J.length,wins=J.filter(t=>t.pl>0),loss=J.filter(t=>t.pl<0),tot=J.reduce((a,t)=>a+t.pl,0);
+ const days={};J.forEach(t=>{days[t.dt]=(days[t.dt]||0)+t.pl});const bd=Object.entries(days).sort((a,b)=>b[1]-a[1])[0];
+ const fdt=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+ const best=n?J.reduce((a,t)=>t.pl>a.pl?t:a):null;
+ $('jstats').innerHTML=n?[
+  [n,'trades logged',''],[Math.round(wins.length/n*100)+'%','win rate',''],[sm(tot),'total profit',tot>=0?'up':'dn'],
+  [sm(best.pl),'best trade',best.pl>=0?'up':'dn'],[bd?sm(bd[1]):'–',bd?'best day · '+fdt(bd[0]):'best day',bd&&bd[1]>=0?'up':'dn'],
+  [wins.length?sm(wins.reduce((a,t)=>a+t.pl,0)/wins.length):'–','average win','up'],[loss.length?sm(loss.reduce((a,t)=>a+t.pl,0)/loss.length):'–','average loss','dn']
+ ].map(([v,l,c])=>`<div><b class="${c}">${v}</b><span>${l}</span></div>`).join(''):'<div style="grid-column:1/-1"><span>No trades yet. Add your first one above.</span></div>';
+ $('jlist').innerHTML=[...J].sort((a,b)=>b.dt.localeCompare(a.dt)||b.id-a.id).map(t=>`<div class="je"><div><b>${MN[t.m]||''} ${t.d==='buy'?'buy':'sell'} · ${(+t.l).toFixed(2)}</b><small>${fdt(t.dt)} · ${t.e} → ${t.x}${t.n?' · '+esc(t.n):''}</small></div><span class="v ${t.pl>=0?'up':'dn'}">${sm(t.pl)}</span><button type="button" data-del="${t.id}" aria-label="Delete trade">×</button></div>`).join('');
+ const cl=$('jclear');cl.hidden=!n;cl.classList.remove('sure');cl.textContent='Delete all trades';
+};
+$('jform').addEventListener('submit',ev=>{ev.preventDefault();const p=jpl();
+ if(p==null){$('jpl').innerHTML='<span class="dn">Add an entry price, exit price and lot size first.</span>';return}
+ J.push({id:Date.now(),m:$('jm').value,d:$('jd').value,e:$('je').value,x:$('jx').value,l:+$('jl').value,dt:$('jdt').value||today(),n:$('jn').value.trim(),pl:p});
+ saveJ();renderJ();['je','jx','jn'].forEach(id=>{$(id).value=''});$('jpl').innerHTML='<span class="up">Trade added.</span>'});
+$('jlist').addEventListener('click',ev=>{const b=ev.target.closest('[data-del]');if(!b)return;J=J.filter(t=>String(t.id)!==b.dataset.del);saveJ();renderJ()});
+$('jclear').addEventListener('click',()=>{const cl=$('jclear');if(!cl.classList.contains('sure')){cl.classList.add('sure');cl.textContent='Tap again to delete everything';return}J=[];saveJ();renderJ()});
+renderJ();
+
+// learn quiz
+const QZ=[
+ ['On gold, how many pips is a move from 3650.0 to 3654.0?',['4 pips','40 pips','400 pips'],1,'Signal groups count 1 pip as a $0.10 move on gold, so a $4 move is 40 pips.'],
+ ['What does moving your stop loss to breakeven do?',['Closes the trade in profit','Means the trade can no longer lose money','Doubles your lot size'],1,'Your SL sits at your entry, so the worst case is closing at roughly zero.'],
+ ['Using the £100 = 0.01 rule, what lot size suits a £500 account?',['0.01','0.05','0.50'],1,'£500 is five lots of £100, so 5 × 0.01 = 0.05.'],
+ ['What is layering?',['Opening a few small entries across the entry zone','Using several different brokers','Adding bigger lots to a losing trade'],0,'Layering spreads small entries through the zone instead of one big entry.'],
+ ['When should you be extra careful trading gold?',['Around big USD news like CPI or NFP','Only on Mondays','Whenever the chart is green'],0,'High impact USD news can make gold spike fast. Check the news on the Tools tab.'],
+ ['What do you need to get Auryx VIP for free?',['A monthly subscription','A PU Prime account through our link, with at least £50 deposited','Nothing at all'],1,'VIP is free when you register with PU Prime through our link and fund your account.']
+];
+const qa=new Array(QZ.length).fill(null);
+const drawQ=()=>{$('qz').innerHTML=QZ.map(([q,o,c,x],i)=>`<div class="qq"><h3>${i+1}. ${q}</h3><div class="qo">${o.map((t,j)=>`<button type="button" data-q="${i}" data-o="${j}" ${qa[i]!=null?'disabled':''} class="${qa[i]!=null&&j===c?'ok':qa[i]===j&&j!==c?'no':''}">${t}</button>`).join('')}</div><p class="qe" ${qa[i]==null?'hidden':''}>${qa[i]===c?'Correct. ':'Not quite. '}${x}</p></div>`).join('');
+ const done=qa.every(a=>a!=null),sc=qa.filter((a,i)=>a===QZ[i][2]).length,qs=$('qs');
+ qs.hidden=!done;if(done){let best=0;try{best=Math.max(sc,+localStorage.getItem('auryx-quiz')||0);localStorage.setItem('auryx-quiz',best)}catch(e){best=sc}
+  qs.innerHTML=`<b>${sc}/${QZ.length}</b>${sc>=5?'<span class="badge">Ready to trade</span>':'<p style="color:var(--mute);margin:8px 0 0">Have a look at the trading words above and try again.</p>'}<div><button class="jx" type="button" id="qr">Try again</button></div>`;
+  $('qr').addEventListener('click',()=>{qa.fill(null);drawQ();$('quiz').scrollIntoView({block:'start'})})}};
+$('qz').addEventListener('click',ev=>{const b=ev.target.closest('[data-q]');if(!b)return;qa[+b.dataset.q]=+b.dataset.o;drawQ()});
+drawQ();
+
 // web app: install prompt + offline support
 const inst=document.getElementById('inst'),ib=document.getElementById('instb');
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -754,8 +872,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 rv.forEach(e=>io.observe(e));
 
 // tabbed sections
-const order=['home','join','signals','tools','learn'];
-const names={home:'Home',join:'Join VIP',signals:'Signals',tools:'Tools',learn:'Learn'};
+const order=['home','join','signals','tools','journal','learn'];
+const names={home:'Home',join:'Join VIP',signals:'Signals',tools:'Tools',journal:'Journal',learn:'Learn'};
 const tb=document.getElementById('tabs'),pn=document.getElementById('pn');
 tb.innerHTML=order.map(v=>`<a href="#${v}" data-t="${v}">${names[v]}</a>`).join('');
 const show=()=>{
@@ -769,6 +887,8 @@ const show=()=>{
  if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));else window.scrollTo(0,0);
 };
 addEventListener('hashchange',show);show();
+tv('tape','embed-widget-ticker-tape.js',{symbols:[{proName:'OANDA:XAUUSD',title:'Gold'},{proName:'BITSTAMP:BTCUSD',title:'Bitcoin'},{proName:'OANDA:NAS100USD',title:'Nasdaq 100'}],showSymbolLogo:true,isTransparent:true,displayMode:'adaptive',colorTheme:'dark',locale:'en'});
+loadNews();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
