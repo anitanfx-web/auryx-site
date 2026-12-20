@@ -1,0 +1,15 @@
+{
+  "name": "Auryx VIP",
+  "short_name": "Auryx",
+  "description": "Free VIP gold, Bitcoin and Nasdaq signals on Telegram.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0710",
+  "theme_color": "#0b0710",
+  "orientation": "portrait",
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
