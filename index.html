@@ -29,7 +29,7 @@ a{color:inherit}.w{max-width:1240px;margin:0 auto;padding:0 20px}
 section{padding:72px 0}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
 .btn.p{animation:glow 2.6s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 8px rgba(139,61,255,.18),0 0 28px rgba(139,61,255,.55)}}
-.btn{transition:transform .2s}.btn:hover{transform:translateY(-2px)}html{scroll-behavior:smooth;scroll-padding-top:72px}
+.btn{transition:transform .2s}.btn:hover{transform:translateY(-2px)}html{scroll-behavior:smooth;scroll-padding-top:136px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -42,9 +42,11 @@ nav{position:sticky;top:0;z-index:5;background:rgba(11,7,16,.92);backdrop-filter
 nav .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;font-family:Unbounded;font-weight:700;text-decoration:none;font-size:18px}
 nav .btn{min-height:44px;padding:0 18px;font-size:15px}
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:1240px;margin:0 auto;padding:0 20px 10px}.tabs::-webkit-scrollbar{display:none}
-.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;color:var(--mute);font-size:15px;font-weight:500;border:1px solid var(--line)}
-.tabs a.on{background:var(--p);border-color:var(--p);color:#fff}.tabs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tabs{display:flex;gap:4px;max-width:720px;margin:0 auto 10px;padding:4px;border-radius:999px;background:#140d1d;border:1px solid var(--line)}
+@media(max-width:760px){.tabs{margin:0 12px 10px}}
+.tabs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:42px;padding:0 6px;border-radius:999px;text-decoration:none;color:var(--mute);font-size:15px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{background:var(--p);color:#fff;box-shadow:0 4px 18px rgba(139,61,255,.45)}.tabs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 [data-v]:not(.on){display:none}
 </style>
 <nav><div class="w">
@@ -195,7 +197,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .av{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--p);font-family:Unbounded;font-weight:700;font-size:18px}
 .t b{font-family:Unbounded;font-size:17px}.t small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
 </style>
-<section id="traders" data-v="traders"><div class="w">
+<section id="traders" data-v="signals"><div class="w">
   <h2>Meet the traders</h2>
   <p class="lead">Six traders post into the group. Every signal comes in the same clear format, whether it's gold, Bitcoin or Nasdaq.</p>
   <div class="tr" id="trs"></div>
@@ -210,7 +212,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .dep div{border:1px solid var(--line);border-radius:18px;padding:18px}.dep b{display:block;font-family:Unbounded;font-size:28px}.dep span{color:var(--mute);font-size:14px}.dep .rec{border-color:var(--p);background:#1b1030}.dep .rec b{color:var(--p2)}
 @media(max-width:820px){.fr{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="free" data-v="free"><div class="w fr">
+<section id="free" data-v="join"><div class="w fr">
   <div>
     <h2>VIP is free</h2>
     <p class="lead">No subscription and no monthly fee. We're partnered with PU Prime, so you get VIP access just by opening and funding your trading account through our link.</p>
@@ -270,32 +272,13 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .who a.def{background:var(--p);border-color:var(--p)}.who a.def span,.who a.def em{color:#efe4ff}
 .tip{margin-top:24px;color:var(--mute);font-size:15px;max-width:44em}
 </style>
-<section id="signup" data-v="signup"><div class="w">
+<section id="signup" data-v="join"><div class="w">
   <h2>Who are you signing up with?</h2>
   <p class="lead">Pick the person who sent you and register on PU Prime with their link, so you're set up under the right person. Nobody sent you? Sign up with Anitan.</p>
   <div class="who" id="who"></div>
-  <p class="tip">Not sure who sent you? Ask the person who shared Auryx with you, or message @auryxsignupbot. Already have a PU Prime account? Don't make a new one: see "Already with PU Prime?" on the How to join tab.</p>
+  <p class="tip">Not sure who sent you? Ask the person who shared Auryx with you, or message @auryxsignupbot. Already have a PU Prime account? Don't make a new one: see "Already with PU Prime?" above.</p>
 </div></section>
 
-<style>
-.lots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
-.rows{display:grid;gap:12px}
-.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-weight:600}
-.bar{height:14px;border-radius:7px;background:#21123a;overflow:hidden}.bar i{display:block;height:100%;background:var(--p)}
-.row span:last-child{color:var(--p2);text-align:end}
-.note{color:var(--mute);font-size:14px;margin-top:18px}
-@media(max-width:820px){.lots{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="lots" data-v="lots"><div class="w lots">
-  <div>
-    <h2>Lot size made simple</h2>
-    <p class="lead" style="margin-bottom:0">The rule we teach: <b style="color:var(--ink)">£100 = 0.01 lot</b>. Scale up from there and you won't over-risk your account.</p>
-  </div>
-  <div>
-    <div class="rows" id="rows"></div>
-    <p class="note">Worked from the £100 = 0.01 rule. 0.01 is the smallest lot, so a £50 account is already trading double the rule. That's why we recommend starting with £200+. Lower your size if you're new or the market is moving fast.</p>
-  </div>
-</div></section>
 
 <style>
 .tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
@@ -358,6 +341,26 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
   </div>
 </div></section>
 
+<style>
+.lots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-weight:600}
+.bar{height:14px;border-radius:7px;background:#21123a;overflow:hidden}.bar i{display:block;height:100%;background:var(--p)}
+.row span:last-child{color:var(--p2);text-align:end}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+@media(max-width:820px){.lots{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="lots" data-v="tools"><div class="w lots">
+  <div>
+    <h2>Lot size made simple</h2>
+    <p class="lead" style="margin-bottom:0">The rule we teach: <b style="color:var(--ink)">£100 = 0.01 lot</b>. Scale up from there and you won't over-risk your account.</p>
+  </div>
+  <div>
+    <div class="rows" id="rows"></div>
+    <p class="note">Worked from the £100 = 0.01 rule. 0.01 is the smallest lot, so a £50 account is already trading double the rule. That's why we recommend starting with £200+. Lower your size if you're new or the market is moving fast.</p>
+  </div>
+</div></section>
+
 <section id="learn" data-v="learn"><div class="w">
   <h2>Trading words, made simple</h2>
   <p class="lead">Everything you'll see in the signals, explained in plain English.</p>
@@ -371,7 +374,7 @@ summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:fl
 summary::after{content:"+";color:var(--p2);font-size:22px;line-height:1}details[open] summary::after{content:"–"}
 details p{color:var(--mute);margin:12px 0 0;max-width:44em}
 </style>
-<section id="faq" data-v="faq"><div class="w" style="max-width:860px">
+<section id="faq" data-v="learn"><div class="w" style="max-width:860px">
   <h2>Questions</h2>
   <div id="faqs"></div>
 </div></section>
@@ -476,7 +479,7 @@ document.getElementById('trs').innerHTML=trs.map(n=>`<div class="t"><div class="
 
 const steps=[
  ['Message the sign-up bot','Open @auryxsignupbot and tell it who referred you, so you get the right link.'],
- ['Register on PU Prime','Pick who sent you on the Sign up with tab, register with their link and verify your account.'],
+ ['Register on PU Prime','Pick who sent you further down this page, register with their link and verify your account.'],
  ['Fund your account','Deposit at least £50 (we recommend £200+). Use the lot size guide to plan your risk.'],
  ['Install MetaTrader 5','Log in and add the XAUUSD.s chart, as shown in the tutorial video.'],
  ['Get approved and invited','An admin checks your sign-up and sends your VIP invite.']
@@ -642,18 +645,19 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 rv.forEach(e=>io.observe(e));
 
 // tabbed sections
-const order=['home','signup','signals','traders','free','join','tools','learn','lots','faq'];
-const names={home:'Home',signals:'Signals',traders:'Traders',free:'Free VIP',join:'How to join',signup:'Sign up with',tools:'Tools',learn:'Learn',lots:'Lot sizes',faq:'FAQ'};
+const order=['home','join','signals','tools','learn'];
+const names={home:'Home',join:'Join VIP',signals:'Signals',tools:'Tools',learn:'Learn'};
 const tb=document.getElementById('tabs'),pn=document.getElementById('pn');
 tb.innerHTML=order.map(v=>`<a href="#${v}" data-t="${v}">${names[v]}</a>`).join('');
 const show=()=>{
- let v=location.hash.slice(1);if(!order.includes(v))v='home';
+ let v=location.hash.slice(1),target=null;
+ if(!order.includes(v)){const el=v&&document.getElementById(v);if(el&&el.dataset.v){target=el;v=el.dataset.v}else v='home'}
  document.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('on',e.dataset.v===v));
  tb.querySelectorAll('a').forEach(a=>{const on=a.dataset.t===v;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');tb.scrollLeft=a.offsetLeft-tb.clientWidth/2+a.clientWidth/2}else a.removeAttribute('aria-current')});
  const i=order.indexOf(v),pr=order[i-1],nx=order[i+1];
  pn.innerHTML=(pr?`<a class="btn o" href="#${pr}">← ${names[pr]}</a>`:'<span></span>')+(nx?`<a class="btn p" href="#${nx}">${names[nx]} →</a>`:'');
  if(v==='tools')loadTools();
- window.scrollTo(0,0);
+ if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));else window.scrollTo(0,0);
 };
 addEventListener('hashchange',show);show();
 }
