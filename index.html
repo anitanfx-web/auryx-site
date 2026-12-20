@@ -571,7 +571,7 @@ const $=i=>document.getElementById(i);
 // trade calculator: gold, bitcoin, nasdaq
 const M={
  xau:{unit:'pips',step:.1,val:100,eg:['3654','3650','3665'],note:'Gold: 1 lot = 100 oz, so every $1 move is $100 per lot ($1 per 0.01 lot). Pips are counted the way signal groups do, 1 pip = $0.10 move. PU Prime’s own tools count 1 pip = $0.01, so their pip numbers look 10× bigger, but the money is the same.'},
- btc:{unit:'points',step:1,val:1,eg:null,note:'Bitcoin: 1 lot = 1 BTC, the industry standard, so every $1 move is $1 per lot ($0.01 per 0.01 lot). 1 point here = $1 move. Check BTCUSD in MT5 (tap it, then Specification) shows contract size 1.'},
+ btc:{unit:'points',step:1,val:1,eg:null,note:'Bitcoin: 1 lot = 1 BTC, the industry standard, so every $1 move is $1 per lot ($0.01 per 0.01 lot). 1 point here = $1 move. In MT5, tap BTCUSD then Specification to check the contract size is 1.'},
  nas:{unit:'points',step:1,val:1,eg:null,note:'Nasdaq (NAS100 on MT5): 1 lot = 1 contract = $1 per point, so 0.01 lot = $0.01 per point. This is not the CME futures contract (NQ is $20 a point, MNQ is $2).'}
 };
 const cb=$('cbal');let manualLot=false,fx=1.3,fxLive=false;
