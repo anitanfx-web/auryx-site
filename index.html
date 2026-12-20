@@ -570,9 +570,9 @@ const $=i=>document.getElementById(i);
 
 // trade calculator: gold, bitcoin, nasdaq
 const M={
- xau:{unit:'pips',step:.1,val:100,eg:['3654','3650','3665'],note:'Gold: 1 pip = $0.10 of price, so 3654 to 3650 is 40 pips. 0.01 lot makes or loses about $0.10 per pip.'},
- btc:{unit:'points',step:1,val:1,eg:null,note:'Bitcoin: 1 point = $1 of price. Worked on 1 lot = 1 BTC, so 0.01 lot is about $0.01 per point. Brokers differ: check the contract size in MT5 (tap the symbol, then Specification).'},
- nas:{unit:'points',step:1,val:1,eg:null,note:'Nasdaq (NAS100): 1 point = 1.0 of price. Worked on 1 lot = $1 per point. Brokers differ: check the contract size in MT5 (tap the symbol, then Specification).'}
+ xau:{unit:'pips',step:.1,val:100,eg:['3654','3650','3665'],note:'Gold: 1 lot = 100 oz, so every $1 move is $100 per lot ($1 per 0.01 lot). Pips are counted the way signal groups do, 1 pip = $0.10 move. PU Prime’s own tools count 1 pip = $0.01, so their pip numbers look 10× bigger, but the money is the same.'},
+ btc:{unit:'points',step:1,val:1,eg:null,note:'Bitcoin: 1 lot = 1 BTC, the industry standard, so every $1 move is $1 per lot ($0.01 per 0.01 lot). 1 point here = $1 move. Check BTCUSD in MT5 (tap it, then Specification) shows contract size 1.'},
+ nas:{unit:'points',step:1,val:1,eg:null,note:'Nasdaq (NAS100 on MT5): 1 lot = 1 contract = $1 per point, so 0.01 lot = $0.01 per point. This is not the CME futures contract (NQ is $20 a point, MNQ is $2).'}
 };
 const cb=$('cbal');let manualLot=false,fx=1.3,fxLive=false;
 const LV=[[2,'Low risk','#7ee0a4','A loss here is small. Good for growing your account steadily.'],
@@ -591,8 +591,8 @@ const calc=()=>{
  let ds=null,dt=null;
  if(ok(e)&&ok(sl)){ds=Math.abs(e-sl);if(buy?sl>=e:sl<=e)w.push(`On a ${buy?'buy':'sell'}, the stop loss goes ${buy?'below':'above'} your entry.`)}
  if(ok(e)&&ok(tp)){dt=Math.abs(tp-e);if(buy?tp<=e:tp>=e)w.push(`On a ${buy?'buy':'sell'}, the take profit goes ${buy?'above':'below'} your entry.`)}
- $('osl').textContent=ds==null?'–':fd(ds/m.step);$('oslu').textContent='SL '+m.unit;
- $('otp').textContent=dt==null?'–':fd(dt/m.step);$('otpu').textContent='TP '+m.unit;
+ $('osl').textContent=ds==null?'–':fd(ds/m.step);$('oslu').textContent='SL '+m.unit+(ds==null?'':' · '+ds.toLocaleString('en-GB',{maximumFractionDigits:2})+' move');
+ $('otp').textContent=dt==null?'–':fd(dt/m.step);$('otpu').textContent='TP '+m.unit+(dt==null?'':' · '+dt.toLocaleString('en-GB',{maximumFractionDigits:2})+' move');
  $('oloss').textContent=ds==null?'–':'−'+fm(ds*m.val*lot*n);
  $('oprof').textContent=dt==null?'–':'+'+fm(dt*m.val*lot*n);
  const rm=$('rm'),setR=(l,p,c,t,wd)=>{rm.hidden=false;$('rml').textContent=l;$('rml').style.color=c;$('rmp').textContent=p;$('rmb').style.width=wd+'%';$('rmb').style.background=c;$('rmt').textContent=t};
