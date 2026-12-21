@@ -51,8 +51,6 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .sg2{display:flex;gap:20px;align-items:center;flex-wrap:wrap;border:2px solid var(--p);border-radius:24px;padding:24px;background:linear-gradient(135deg,#1e1033,#0b0710);margin-bottom:34px}
 .sg2 .gi{flex:none;width:74px;height:94px;border-radius:10px;background:linear-gradient(160deg,#6d28d9,#1e1033);display:grid;place-items:center;font-family:Unbounded,sans-serif;font-weight:700;font-size:30px;color:#fff;box-shadow:0 10px 30px rgba(139,61,255,.35)}
 .sg2 .sgt{flex:1 1 260px}.sg2 h3{margin:0 0 6px}.sg2 p{margin:0;color:var(--mute)}.sg2 .ctas{margin:0;gap:10px}
-.vipm{display:inline-flex;gap:10px;align-items:center;margin-top:18px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(11,7,16,.6);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
-.vipm b{color:#7ee0a4}.vipm[hidden]{display:none}
 .memb{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-top:18px;padding:14px 16px 14px 20px;border-radius:20px;border:1px solid var(--p);background:linear-gradient(135deg,rgba(139,61,255,.22),rgba(11,7,16,.6));max-width:560px}
 .memb p{margin:0;color:var(--ink);font-weight:600}.memb p small{display:block;color:var(--mute);font-weight:400;font-size:14px;margin-top:2px}
 .memb .btn{min-height:46px;padding:0 20px;font-size:15px;white-space:nowrap}
@@ -108,7 +106,6 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
       <a class="btn o" href="#signup" data-vip>Get VIP access</a>
     </div>
     <div class="memb" data-memb><p><span data-mt>Already in the VIP gc?</span><small data-ms>Log in with Telegram to unlock live trades, signal alerts and the tools.</small></p><a class="btn p" href="#tools" data-mb>Get access now →</a></div>
-    <a class="vipm" id="vipm" href="#results" hidden></a>
     <div class="stats">
       <div><b>1000s</b><span>of members</span></div>
       <div><b>6</b><span>signal traders</span></div>
@@ -232,19 +229,6 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .up{color:#7ee0a4}.dn{color:#ff8a8a}
 #rsmsg{color:var(--mute)}
 </style>
-<section id="results" data-v="signals"><div class="w">
-  <h2>Results</h2>
-  <p class="lead">Worked out automatically from every signal posted in VIP. Nobody types these numbers in.</p>
-  <p id="rsmsg">Loading results…</p>
-  <div id="rsbox" hidden>
-    <div class="rs" id="rstop"></div>
-    <h3>By month</h3>
-    <div style="overflow-x:auto"><table class="rm"><thead><tr><th>Month</th><th>Trades</th><th>Win rate</th><th>Gold</th><th>Bitcoin</th><th>Nasdaq</th></tr></thead><tbody id="rsmon"></tbody></table></div>
-    <h3>Latest closed trades</h3>
-    <ul class="rl" id="rsrec"></ul>
-  </div>
-  <p class="src">How it's counted: pips from the middle of the entry zone to the highest TP hit. A stop-out with no TP hit counts as a loss of the full stop. Breakeven with no TP hit counts as 0. Gold 1 pip = $0.10; Bitcoin and Nasdaq are counted in points. Prices come from public feeds, so they can differ slightly from PU Prime. Past results don't guarantee future results.</p>
-</div></section>
 
 <section id="traders" data-v="signals"><div class="w">
   <h2>Meet the traders</h2>
@@ -839,31 +823,6 @@ window.auryxAuth=async user=>{
  }catch(e){gmsg('Couldn’t reach the member check. Please try again in a minute.')}
 };
 
-// public results, worked out by the sign-up bot from the VIP signals
-(()=>{
- const fmt=(n,u)=>(n>0?'+':'')+(Math.round(n*10)/10).toLocaleString('en-GB')+' '+u;
- const cls=n=>n>0?'up':n<0?'dn':'';
- const mname=k=>{const [y,m]=k.split('-');return new Date(+y,+m-1,1).toLocaleString('en-GB',{month:'long',year:'numeric'})};
- const day=t=>new Date(t*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Europe/London'});
- const load=async()=>{
-  try{
-   const r=await fetch(GATE+'/results',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
-   if(!d.months||!d.months.length){
-    $('rsmsg').textContent=d.since?`Tracking started ${day(d.since)}. Results show here as soon as the first trades close.${d.open?` ${d.open} trade${d.open>1?'s are':' is'} running now.`:''}`:'Results show here as soon as the first tracked trades close.';
-    return}
-   const m=d.months[0],dec=m.wins+m.losses,wr=dec?Math.round(m.wins/dec*100):null;
-   $('rstop').innerHTML=`<div class="${m.xau>=0?'g':'r'}"><b>${fmt(m.xau,'pips')}</b><span>Gold, ${mname(m.month)}</span></div>
-    <div><b>${m.trades}</b><span>Trades closed</span></div>
-    <div><b>${wr===null?'–':wr+'%'}</b><span>Win rate (${m.wins} won, ${m.losses} lost${m.be?', '+m.be+' breakeven':''})</span></div>`;
-   $('rsmon').innerHTML=d.months.map(m=>{const dc=m.wins+m.losses;return `<tr><td>${mname(m.month)}</td><td>${m.trades}</td><td>${dc?Math.round(m.wins/dc*100)+'%':'–'}</td><td class="${cls(m.xau)}">${fmt(m.xau,'pips')}</td><td class="${cls(m.btc)}">${m.btc?fmt(m.btc,'pts'):'–'}</td><td class="${cls(m.nas)}">${m.nas?fmt(m.nas,'pts'):'–'}</td></tr>`}).join('');
-   $('rsrec').innerHTML=d.recent.map(t=>`<li><div><b>${t.side==='buy'?'Buy':'Sell'} ${esc(t.market)}</b><small>${esc(t.state)} · ${day(t.closed)}</small></div><em class="${cls(t.result)}">${fmt(t.result,t.unit)}</em></li>`).join('');
-   $('rsmsg').hidden=true;$('rsbox').hidden=false;
-  }catch(e){$('rsmsg').textContent='Results couldn’t load right now. Try again in a minute.'}
- };
- let done=false;const go=()=>{if(!done&&curTab==='signals'){done=true;load()}};
- addEventListener('auryxtab',go);go();
-})();
-
 // sign-up progress tracker (Join tab)
 (()=>{
  const PK='auryx-prog',LK='auryx-prog-login';
@@ -952,10 +911,6 @@ window.auryxAuth=async user=>{
  try{const [n,u]=(sessionStorage.getItem(LN)||'').split('|');if(n&&+u>Date.now()){begin(n);until=+u;poll()}}catch(e){}
 })();
 
-// hero pill: this month's tracked VIP results (only when there are real closed trades)
-(async()=>{try{const r=await fetch(GATE+'/results',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
- const m=(d.months||[])[0],now=new Date().toISOString().slice(0,7);if(!m||m.month!==now||!m.trades||typeof m.xau!=='number')return;const g=Math.round(m.xau*10)/10,dec=m.wins+m.losses;
- const el=$('vipm');el.innerHTML=`📈 This month in VIP: <b>${g>0?'+':''}${g.toLocaleString('en-GB')} pips</b> on gold · ${m.trades} trade${m.trades>1?'s':''}${dec?` · ${Math.round(m.wins/dec*100)}% won`:''} →`;el.hidden=false}catch(e){}})();
 
 // tabbed sections
 const order=['home','join','signals','tools','journal','learn'];
