@@ -616,9 +616,9 @@ const steps=[
 document.getElementById('steps').innerHTML=steps.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join('');
 
 const refs=[
- ['ABFX','DnAWw9E6','abfx'],['Sellz','7VthZDA1','sellzfx'],['Yz','itzyzyz','yz'],['Kaisess','E5ZvP5qz','kaisess'],['Tekz','owanR0kY','tekz'],['KM','wjCHj790','km'],['Sapphire','2lWHuaad','sapphire'],['Auryx free gc','anitanfx','freegc'],['Anitan','anitanfx','anitanfx']
+ ['ABFX','DnAWw9E6','abfx'],['Sellz','7VthZDA1','sellzfx'],['Yz','itzyzyz','yz'],['Kaisess','E5ZvP5qz','kaisess'],['Tekz','owanR0kY','tekz'],['KM','wjCHj790','km'],['Sapphire','2lWHuaad','sapphire'],['Ruby-Mia','https://www.puprime.partners/forex-trading-account/?affid=MzM3NzI0NDM=','rubymia'],['Auryx free gc','anitanfx','freegc'],['Anitan','anitanfx','anitanfx']
 ];
-const BOT='https://t.me/auryxsignupbot',PU='https://puvip.co/la-partners/';
+const BOT='https://t.me/auryxsignupbot',PU='https://puvip.co/la-partners/',pul=c=>/^https?:/.test(c)?c:PU+c;
 // where this visitor came from (?src=tiktok / utm_source), passed to the bot so /sources can count it
 let src='web';try{const q=new URLSearchParams(location.search),v=(q.get('src')||q.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20);if(v)localStorage.setItem('auryx-src',v);src=localStorage.getItem('auryx-src')||'web'}catch(e){}
 const sa=k=>k==='freegc'?'?start=anitanfx-'+(src==='web'?'freegc':src):'?start='+(k||'')+'-'+src;
@@ -633,7 +633,7 @@ const drawRef=()=>{
  if(!r){picked.hidden=true;refbar.hidden=true;refnote.textContent="You haven't picked who sent you yet. Do that first so your account is linked to the right person.";return}
  const [n,c,k]=r;
  picked.hidden=false;
- picked.innerHTML=`<h3>You're signing up with ${n}</h3><ol><li><b>Register on PU Prime with ${n}'s link</b><p>Use this exact link. Don't search for PU Prime yourself.</p><a class="btn p" href="${PU+c}" rel="noopener">Open PU Prime (${n}'s link)</a></li><li><b>Message the sign-up bot</b><p>It already knows ${n} sent you, and walks you through funding, MT5 and getting approved.</p><a class="btn o" href="${BOT}${sa(k)}">Open @auryxsignupbot</a></li></ol><button type="button" class="chg" data-chg>Wrong person? Change who sent you</button>`;
+ picked.innerHTML=`<h3>You're signing up with ${n}</h3><ol><li><b>Register on PU Prime with ${n}'s link</b><p>Use this exact link. Don't search for PU Prime yourself.</p><a class="btn p" href="${pul(c)}" rel="noopener">Open PU Prime (${n}'s link)</a></li><li><b>Message the sign-up bot</b><p>It already knows ${n} sent you, and walks you through funding, MT5 and getting approved.</p><a class="btn o" href="${BOT}${sa(k)}">Open @auryxsignupbot</a></li></ol><button type="button" class="chg" data-chg>Wrong person? Change who sent you</button>`;
  refbar.hidden=false;refbar.innerHTML=`<span>Signing up with <b>${n}</b></span><a href="#signup">Change</a>`;
  refnote.textContent=`You're signing up with ${n}. Use ${n}'s link when you register.`;
 };
@@ -890,7 +890,7 @@ window.auryxAuth=async user=>{
  const next=k=>{const r=refs.find(x=>x[2]===ref);
   if(k==='ref')return `<a class="btn p" href="#signup">Pick who sent you</a>`;
   if(k==='bot'||k==='proof'||k==='vip')return `<a class="btn p" href="${BOT}${sa(ref)}" rel="noopener">Open @auryxsignupbot</a>`;
-  if(k==='reg')return r?`<a class="btn p" href="${PU+r[1]}" rel="noopener">Open PU Prime (${esc(r[0])}’s link)</a>`:`<a class="btn p" href="#signup">Pick who sent you first</a>`;
+  if(k==='reg')return r?`<a class="btn p" href="${pul(r[1])}" rel="noopener">Open PU Prime (${esc(r[0])}’s link)</a>`:`<a class="btn p" href="#signup">Pick who sent you first</a>`;
   return `<a class="btn p" href="${BOT}${sa(ref)}" rel="noopener">Show me how in the bot</a>`};
  window.drawProg=()=>{
   const done=S.map(([k])=>auto(k)||!!mine[k]);
