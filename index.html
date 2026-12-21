@@ -48,6 +48,11 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .tabs a:hover{color:var(--ink)}
 .tabs a.on{background:var(--p);color:#fff;box-shadow:0 4px 18px rgba(139,61,255,.45)}.tabs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 [data-v]:not(.on){display:none}
+.sg2{display:flex;gap:20px;align-items:center;flex-wrap:wrap;border:2px solid var(--p);border-radius:24px;padding:24px;background:linear-gradient(135deg,#1e1033,#0b0710);margin-bottom:34px}
+.sg2 .gi{flex:none;width:74px;height:94px;border-radius:10px;background:linear-gradient(160deg,#6d28d9,#1e1033);display:grid;place-items:center;font-family:Unbounded,sans-serif;font-weight:700;font-size:30px;color:#fff;box-shadow:0 10px 30px rgba(139,61,255,.35)}
+.sg2 .sgt{flex:1 1 260px}.sg2 h3{margin:0 0 6px}.sg2 p{margin:0;color:var(--mute)}.sg2 .ctas{margin:0;gap:10px}
+.vipm{display:inline-flex;gap:10px;align-items:center;margin-top:18px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(11,7,16,.6);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.vipm b{color:#7ee0a4}.vipm[hidden]{display:none}
 .memb{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-top:18px;padding:14px 16px 14px 20px;border-radius:20px;border:1px solid var(--p);background:linear-gradient(135deg,rgba(139,61,255,.22),rgba(11,7,16,.6));max-width:560px}
 .memb p{margin:0;color:var(--ink);font-weight:600}.memb p small{display:block;color:var(--mute);font-weight:400;font-size:14px;margin-top:2px}
 .memb .btn{min-height:46px;padding:0 20px;font-size:15px;white-space:nowrap}
@@ -103,6 +108,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
       <a class="btn o" href="#signup" data-vip>Get VIP access</a>
     </div>
     <div class="memb" data-memb><p><span data-mt>Already in the VIP gc?</span><small data-ms>Log in with Telegram to unlock live trades, signal alerts and the tools.</small></p><a class="btn p" href="#tools" data-mb>Get access now →</a></div>
+    <a class="vipm" id="vipm" href="#results" hidden></a>
     <div class="stats">
       <div><b>1000s</b><span>of members</span></div>
       <div><b>6</b><span>signal traders</span></div>
@@ -448,6 +454,8 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 </style>
 
 <section id="learn" data-v="learn"><div class="w">
+  <div class="sg2"><div class="gi" aria-hidden="true">A</div><div class="sgt"><h3>Free Gold Starter Guide</h3><p>Pips, the £100 = 0.01 lot rule, stop loss, breakeven, layering, news days and MT5 set-up in 4 pages. Free, no sign-up.</p></div>
+    <div class="ctas"><a class="btn p" href="/Auryx-Gold-Starter-Guide.pdf" download data-guide>Download the PDF</a><a class="btn o" href="https://t.me/auryxsignupbot?start=-guide" rel="noopener">Get it on Telegram</a></div></div>
   <h2>Trading words, made simple</h2>
   <p class="lead">Everything you'll see in the signals, explained in plain English.</p>
   <div class="gl" id="gl"></div>
@@ -608,12 +616,12 @@ const steps=[
 document.getElementById('steps').innerHTML=steps.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join('');
 
 const refs=[
- ['ABFX','DnAWw9E6','abfx'],['Sellz','7VthZDA1','sellzfx'],['Yz','itzyzyz','yz'],['Kaisess','E5ZvP5qz','kaisess'],['Tekz','owanR0kY','tekz'],['KM','wjCHj790','km'],['Sapphire','2lWHuaad','sapphire'],['Anitan','anitanfx','anitanfx']
+ ['ABFX','DnAWw9E6','abfx'],['Sellz','7VthZDA1','sellzfx'],['Yz','itzyzyz','yz'],['Kaisess','E5ZvP5qz','kaisess'],['Tekz','owanR0kY','tekz'],['KM','wjCHj790','km'],['Sapphire','2lWHuaad','sapphire'],['Auryx free gc','anitanfx','freegc'],['Anitan','anitanfx','anitanfx']
 ];
 const BOT='https://t.me/auryxsignupbot',PU='https://puvip.co/la-partners/';
 // where this visitor came from (?src=tiktok / utm_source), passed to the bot so /sources can count it
 let src='web';try{const q=new URLSearchParams(location.search),v=(q.get('src')||q.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20);if(v)localStorage.setItem('auryx-src',v);src=localStorage.getItem('auryx-src')||'web'}catch(e){}
-const sa=k=>'?start='+(k||'')+'-'+src;
+const sa=k=>k==='freegc'?'?start=anitanfx-'+(src==='web'?'freegc':src):'?start='+(k||'')+'-'+src;
 let ref=null;try{ref=localStorage.getItem('auryx-ref')}catch(e){}
 const qp=new URLSearchParams(location.search).get('ref');
 if(qp){const m=refs.find(r=>r[2]===qp.toLowerCase()||r[0].toLowerCase()===qp.toLowerCase());if(m){ref=m[2];try{localStorage.setItem('auryx-ref',ref)}catch(e){}}}
@@ -621,7 +629,7 @@ const who=document.getElementById('who'),picked=document.getElementById('picked'
 const drawRef=()=>{
  setTimeout(()=>window.drawProg&&window.drawProg());
  const r=refs.find(x=>x[2]===ref);
- who.innerHTML=refs.map(([n,c,k])=>{const none=k==='anitanfx';return `<button type="button" data-k="${k}" class="${none?'none':''}" aria-pressed="${k===ref}"><b>${n}</b><span>${none?'Anitan sent me, or nobody did':n+' sent me'}</span><em>${k===ref?'Selected':'This is who sent me →'}</em></button>`}).join('');
+ who.innerHTML=refs.map(([n,c,k])=>{const none=k==='anitanfx';return `<button type="button" data-k="${k}" class="${none?'none':''}" aria-pressed="${k===ref}"><b>${n}</b><span>${none?'Anitan sent me, or nobody did':k==='freegc'?'I came from the Auryx free gc':n+' sent me'}</span><em>${k===ref?'Selected':'This is who sent me →'}</em></button>`}).join('');
  if(!r){picked.hidden=true;refbar.hidden=true;refnote.textContent="You haven't picked who sent you yet. Do that first so your account is linked to the right person.";return}
  const [n,c,k]=r;
  picked.hidden=false;
@@ -943,6 +951,11 @@ window.auryxAuth=async user=>{
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')poll()});
  try{const [n,u]=(sessionStorage.getItem(LN)||'').split('|');if(n&&+u>Date.now()){begin(n);until=+u;poll()}}catch(e){}
 })();
+
+// hero pill: this month's tracked VIP results (only when there are real closed trades)
+(async()=>{try{const r=await fetch(GATE+'/results',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
+ const m=(d.months||[])[0],now=new Date().toISOString().slice(0,7);if(!m||m.month!==now||!m.trades||typeof m.xau!=='number')return;const g=Math.round(m.xau*10)/10,dec=m.wins+m.losses;
+ const el=$('vipm');el.innerHTML=`📈 This month in VIP: <b>${g>0?'+':''}${g.toLocaleString('en-GB')} pips</b> on gold · ${m.trades} trade${m.trades>1?'s':''}${dec?` · ${Math.round(m.wins/dec*100)}% won`:''} →`;el.hidden=false}catch(e){}})();
 
 // tabbed sections
 const order=['home','join','signals','tools','journal','learn'];
