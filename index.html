@@ -48,6 +48,10 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .tabs a:hover{color:var(--ink)}
 .tabs a.on{background:var(--p);color:#fff;box-shadow:0 4px 18px rgba(139,61,255,.45)}.tabs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 [data-v]:not(.on){display:none}
+.memb{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-top:18px;padding:14px 16px 14px 20px;border-radius:20px;border:1px solid var(--p);background:linear-gradient(135deg,rgba(139,61,255,.22),rgba(11,7,16,.6));max-width:560px}
+.memb p{margin:0;color:var(--ink);font-weight:600}.memb p small{display:block;color:var(--mute);font-weight:400;font-size:14px;margin-top:2px}
+.memb .btn{min-height:46px;padding:0 20px;font-size:15px;white-space:nowrap}
+#signup .memb{max-width:none;margin:0 0 26px}
 </style>
 <nav><div class="w">
   <a class="logo" href="#home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#8b3dff" stroke-width="3"/><path d="M12 29 20 10l8 19M15.5 22h9" fill="none" stroke="#f3eefa" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Auryx VIP</a>
@@ -97,6 +101,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
       <a class="btn p" href="https://t.me/+P2L1n_zxEkdlOGM8" data-free><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8L18 6.6c.4-.3-.1-.5-.6-.2L6.8 13.1 2.2 11.7c-1-.3-1-1 .2-1.5L20.6 3.2c.8-.3 1.6.2 1.3 1.1Z"/></svg>Join our open community</a>
       <a class="btn o" href="#signup" data-vip>Get VIP access</a>
     </div>
+    <div class="memb" data-memb><p><span data-mt>Already in the VIP gc?</span><small data-ms>Log in with Telegram to unlock live trades, signal alerts and the tools.</small></p><a class="btn p" href="#tools" data-mb>Get access now →</a></div>
     <div class="stats">
       <div><b>1000s</b><span>of members</span></div>
       <div><b>6</b><span>signal traders</span></div>
@@ -270,6 +275,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .tip{margin-top:24px;color:var(--mute);font-size:15px;max-width:44em}
 </style>
 <section id="signup" data-v="join"><div class="w">
+  <div class="memb" data-memb><p><span data-mt>Already in the VIP gc?</span><small data-ms>Log in with Telegram to unlock live trades, signal alerts and the tools.</small></p><a class="btn p" href="#tools" data-mb>Get access now →</a></div>
   <h2>Step 1: Who sent you?</h2>
   <div class="imp"><i>!</i><p><b>Do this before anything else.</b> Your PU Prime account has to be opened with the link of the person who sent you. That's how your account gets linked to Auryx and approved for VIP. If you register without it, you'll have to transfer your account before you're approved.</p></div>
   <div class="who" id="who" role="group" aria-label="Who sent you"></div>
@@ -424,8 +430,8 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 </style>
 <section id="gate-tools" class="gate" data-v="tools"><div class="w"><div class="gbox">
   <div class="glock" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-  <h2>Tools are for VIP members</h2>
-  <p class="lead">The trade calculator, live gold chart, news calendar, sessions clock, lot size guide and journal are free for everyone in Auryx VIP. Log in with the Telegram account you use in VIP.</p>
+  <h2>VIP members: get access</h2>
+  <p class="lead">Live trades, signal alerts, the trade calculator, gold chart, news calendar, guides and journal are free for everyone in Auryx VIP. Log in with the Telegram account you use in the VIP gc.</p>
   <div class="gtg" data-tg></div><p class="gmsg" role="status" data-gmsg></p>
   <p class="gnot">Not in VIP yet? It's free. <a href="#signup">Join Auryx VIP</a></p>
 </div></div></section>
@@ -901,6 +907,12 @@ window.auryxAuth=async user=>{
   if(l&&Date.now()/1000-(+l.auth_date||0)<86000)fetchProg(l);else btn()};
  drawProg();addEventListener('auryxtab',go);go();
 })();
+
+// "Already in the VIP gc?" buttons: say welcome back if they're logged in
+(()=>{let tk=null;try{tk=localStorage.getItem(TK)}catch(e){}
+ if(!tk)return;
+ document.querySelectorAll('[data-memb]').forEach(b=>{b.querySelector('[data-mt]').textContent='Welcome back 👋';
+  b.querySelector('[data-ms]').textContent='You’re logged in. Live trades, alerts and tools are ready.';b.querySelector('[data-mb]').textContent='Open my tools →'})})();
 
 // tabbed sections
 const order=['home','join','signals','tools','journal','learn'];
