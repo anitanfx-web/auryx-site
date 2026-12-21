@@ -207,6 +207,33 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .av{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--p);font-family:Unbounded;font-weight:700;font-size:18px}
 .t b{font-family:Unbounded;font-size:17px}.t small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
 </style>
+<style>
+.rs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.rs div{border:1px solid var(--line);border-radius:18px;padding:18px;background:linear-gradient(180deg,#1a0f2a,transparent)}
+.rs b{display:block;font-family:Unbounded,sans-serif;font-size:26px;line-height:1.1}.rs span{color:var(--mute);font-size:14px}
+.rs .g b{color:#7ee0a4}.rs .r b{color:#ff8a8a}
+.rm{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:22px}
+.rm th,.rm td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}.rm th{color:var(--mute);font-weight:600;font-size:13px}
+.rl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rl li{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#120a1c}
+.rl small{color:var(--mute);display:block;font-size:13px}.rl em{font-style:normal;font-weight:700;white-space:nowrap}
+.up{color:#7ee0a4}.dn{color:#ff8a8a}
+#rsmsg{color:var(--mute)}
+</style>
+<section id="results" data-v="signals"><div class="w">
+  <h2>Results</h2>
+  <p class="lead">Worked out automatically from every signal posted in VIP. Nobody types these numbers in.</p>
+  <p id="rsmsg">Loading results…</p>
+  <div id="rsbox" hidden>
+    <div class="rs" id="rstop"></div>
+    <h3>By month</h3>
+    <div style="overflow-x:auto"><table class="rm"><thead><tr><th>Month</th><th>Trades</th><th>Win rate</th><th>Gold</th><th>Bitcoin</th><th>Nasdaq</th></tr></thead><tbody id="rsmon"></tbody></table></div>
+    <h3>Latest closed trades</h3>
+    <ul class="rl" id="rsrec"></ul>
+  </div>
+  <p class="src">How it's counted: pips from the middle of the entry zone to the highest TP hit. A stop-out with no TP hit counts as a loss of the full stop. Breakeven with no TP hit counts as 0. Gold 1 pip = $0.10; Bitcoin and Nasdaq are counted in points. Prices come from public feeds, so they can differ slightly from PU Prime. Past results don't guarantee future results.</p>
+</div></section>
+
 <section id="traders" data-v="signals"><div class="w">
   <h2>Meet the traders</h2>
   <p class="lead">Six traders post into the group. Every signal comes in the same clear format, whether it's gold, Bitcoin or Nasdaq.</p>
@@ -299,6 +326,28 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
     <a class="btn p" href="#signup" data-vip>Start with @auryxsignupbot</a>
     <a class="btn o" href="https://t.me/+P2L1n_zxEkdlOGM8" data-free>Join our open community first</a>
   </div>
+</div></section>
+
+<style>
+.pg{display:grid;gap:10px;list-style:none;margin:0 0 20px;padding:0}
+.pg li{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#120a1c}
+.pg li.done{border-color:#3d7a57;background:#0f1a14}
+.pg .ck{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;background:none;color:#fff;font-weight:700;cursor:pointer;padding:0}
+.pg li.done .ck{background:#3fae6c;border-color:#3fae6c}
+.pg .ck[disabled]{cursor:default}
+.pg b{display:block}.pg small{color:var(--mute);font-size:13px}
+.pbar{height:10px;border-radius:999px;background:#1d1329;overflow:hidden;margin:6px 0 18px}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),#3fae6c);transition:width .5s}
+.pnext{border:2px solid var(--p);border-radius:18px;padding:16px 18px;margin-bottom:18px;background:#1e1033}
+.pnext p{margin:6px 0 12px;color:#d9c8f5}
+.plog{display:flex;gap:12px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:14px}
+</style>
+<section id="progress" data-v="join"><div class="w" style="max-width:860px">
+  <h2>Your sign-up progress</h2>
+  <p class="lead">Tick off each step as you go. Log in with Telegram and we'll fill in what the sign-up bot already knows.</p>
+  <div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
+  <div class="pnext" id="pnext"></div>
+  <ol class="pg" id="pg"></ol>
+  <div class="plog"><span id="plogmsg">Not logged in. Your ticks are saved on this phone.</span><span id="plogbtn"></span></div>
 </div></section>
 
 
@@ -560,6 +609,7 @@ const qp=new URLSearchParams(location.search).get('ref');
 if(qp){const m=refs.find(r=>r[2]===qp.toLowerCase()||r[0].toLowerCase()===qp.toLowerCase());if(m){ref=m[2];try{localStorage.setItem('auryx-ref',ref)}catch(e){}}}
 const who=document.getElementById('who'),picked=document.getElementById('picked'),refbar=document.getElementById('refbar'),refnote=document.getElementById('refnote');
 const drawRef=()=>{
+ setTimeout(()=>window.drawProg&&window.drawProg());
  const r=refs.find(x=>x[2]===ref);
  who.innerHTML=refs.map(([n,c,k])=>{const none=k==='anitanfx';return `<button type="button" data-k="${k}" class="${none?'none':''}" aria-pressed="${k===ref}"><b>${n}</b><span>${none?'Anitan sent me, or nobody did':n+' sent me'}</span><em>${k===ref?'Selected':'This is who sent me →'}</em></button>`}).join('');
  if(!r){picked.hidden=true;refbar.hidden=true;refnote.textContent="You haven't picked who sent you yet. Do that first so your account is linked to the right person.";return}
@@ -771,6 +821,87 @@ window.auryxAuth=async user=>{
  }catch(e){gmsg('Couldn’t reach the member check. Please try again in a minute.')}
 };
 
+// public results, worked out by the sign-up bot from the VIP signals
+(()=>{
+ const fmt=(n,u)=>(n>0?'+':'')+(Math.round(n*10)/10).toLocaleString('en-GB')+' '+u;
+ const cls=n=>n>0?'up':n<0?'dn':'';
+ const mname=k=>{const [y,m]=k.split('-');return new Date(+y,+m-1,1).toLocaleString('en-GB',{month:'long',year:'numeric'})};
+ const day=t=>new Date(t*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Europe/London'});
+ const load=async()=>{
+  try{
+   const r=await fetch(GATE+'/results',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
+   if(!d.months||!d.months.length){
+    $('rsmsg').textContent=d.since?`Tracking started ${day(d.since)}. Results show here as soon as the first trades close.${d.open?` ${d.open} trade${d.open>1?'s are':' is'} running now.`:''}`:'Results show here as soon as the first tracked trades close.';
+    return}
+   const m=d.months[0],dec=m.wins+m.losses,wr=dec?Math.round(m.wins/dec*100):null;
+   $('rstop').innerHTML=`<div class="${m.xau>=0?'g':'r'}"><b>${fmt(m.xau,'pips')}</b><span>Gold, ${mname(m.month)}</span></div>
+    <div><b>${m.trades}</b><span>Trades closed</span></div>
+    <div><b>${wr===null?'–':wr+'%'}</b><span>Win rate (${m.wins} won, ${m.losses} lost${m.be?', '+m.be+' breakeven':''})</span></div>`;
+   $('rsmon').innerHTML=d.months.map(m=>{const dc=m.wins+m.losses;return `<tr><td>${mname(m.month)}</td><td>${m.trades}</td><td>${dc?Math.round(m.wins/dc*100)+'%':'–'}</td><td class="${cls(m.xau)}">${fmt(m.xau,'pips')}</td><td class="${cls(m.btc)}">${m.btc?fmt(m.btc,'pts'):'–'}</td><td class="${cls(m.nas)}">${m.nas?fmt(m.nas,'pts'):'–'}</td></tr>`}).join('');
+   $('rsrec').innerHTML=d.recent.map(t=>`<li><div><b>${t.side==='buy'?'Buy':'Sell'} ${esc(t.market)}</b><small>${esc(t.state)} · ${day(t.closed)}</small></div><em class="${cls(t.result)}">${fmt(t.result,t.unit)}</em></li>`).join('');
+   $('rsmsg').hidden=true;$('rsbox').hidden=false;
+  }catch(e){$('rsmsg').textContent='Results couldn’t load right now. Try again in a minute.'}
+ };
+ let done=false;const go=()=>{if(!done&&curTab==='signals'){done=true;load()}};
+ addEventListener('auryxtab',go);go();
+})();
+
+// sign-up progress tracker (Join tab)
+(()=>{
+ const PK='auryx-prog',LK='auryx-prog-login';
+ const S=[
+  ['ref','Pick who sent you','So your account is linked to the right person.'],
+  ['bot','Open the sign-up bot','Message @auryxsignupbot from your partner’s button.'],
+  ['reg','Register and verify on PU Prime','Use your partner’s link, then upload your ID.'],
+  ['dep','Deposit','£100 = 0.01 lot. We recommend £200 or more.'],
+  ['mt5','Install MetaTrader 5','Log in with your PU Prime MT5 details.'],
+  ['chart','Add XAUUSD.s','Quotes → + → search XAUUSD.s.'],
+  ['proof','Send proof to the bot','Your PU Prime account number and a screenshot.'],
+  ['vip','Get approved and join VIP','An admin checks your proof and the bot sends your invite.']];
+ let mine={},bot=null;try{mine=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}
+ const save=()=>{try{localStorage.setItem(PK,JSON.stringify(mine))}catch(e){}};
+ const auto=k=>{
+  if(k==='ref'&&(ref||(bot&&bot.partner)))return true;
+  if(!bot||!bot.found)return false;
+  if(bot.approved||bot.vip)return true;
+  const i=['reg','dep','mt5','chart'].indexOf(k);
+  if(k==='bot')return true;
+  if(bot.proof)return k!=='vip';
+  return i>=0&&bot.step_max>=i+1;
+ };
+ const next=k=>{const r=refs.find(x=>x[2]===ref);
+  if(k==='ref')return `<a class="btn p" href="#signup">Pick who sent you</a>`;
+  if(k==='bot'||k==='proof'||k==='vip')return `<a class="btn p" href="${BOT}${ref?'?start='+ref:''}" rel="noopener">Open @auryxsignupbot</a>`;
+  if(k==='reg')return r?`<a class="btn p" href="${PU+r[1]}" rel="noopener">Open PU Prime (${esc(r[0])}’s link)</a>`:`<a class="btn p" href="#signup">Pick who sent you first</a>`;
+  return `<a class="btn p" href="${BOT}${ref?'?start='+ref:''}" rel="noopener">Show me how in the bot</a>`};
+ window.drawProg=()=>{
+  const done=S.map(([k])=>auto(k)||!!mine[k]);
+  const n=done.filter(Boolean).length;$('pbar').style.width=Math.round(n/S.length*100)+'%';
+  $('pg').innerHTML=S.map(([k,t,d],i)=>{const a=auto(k);return `<li class="${done[i]?'done':''}"><button type="button" class="ck" data-pk="${k}" ${a?'disabled':''} aria-pressed="${done[i]}" aria-label="${done[i]?'Done':'Mark as done'}: ${esc(t)}">${done[i]?'✓':i+1}</button><div><b>${esc(t)}</b><small>${esc(d)}${a&&k!=='ref'?' · confirmed by the bot':''}</small></div></li>`}).join('');
+  const f=done.indexOf(false);
+  $('pnext').innerHTML=f<0?`<b>You're all set 🎉</b><p>You're in Auryx VIP. Head to the Tools tab for live trades, the calculator and signal alerts.</p><a class="btn p" href="#tools">Open Tools</a>`
+   :`<b>Next: ${esc(S[f][1])}</b><p>${esc(S[f][2])}</p>${next(S[f][0])}`;
+ };
+ $('pg').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b||b.disabled)return;const k=b.dataset.pk;
+  if(k==='ref'){location.hash='signup';return}mine[k]=!mine[k];save();drawProg()});
+ const lmsg=t=>{$('plogmsg').textContent=t};
+ const fetchProg=async login=>{
+  try{const r=await fetch(GATE+'/progress',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(login)});const d=await r.json().catch(()=>({}));
+   if(r.status===401){try{localStorage.removeItem(LK)}catch(e){}lmsg('Your login expired. Log in again to refresh.');btn();return}
+   if(!r.ok)throw 0;bot=d;
+   lmsg(d.vip?`Hi ${d.name}, you're in Auryx VIP ✅`:d.found?`Hi ${d.name}, this is where the sign-up bot has you.${d.partner?' Signing up with '+d.partner+'.':''}`:`Hi ${d.name}. The sign-up bot hasn't seen you yet. Open it to start.`);
+   $('plogbtn').innerHTML='';drawProg();
+  }catch(e){lmsg('Couldn’t load your progress right now. Your ticks still work.')}
+ };
+ const btn=()=>{const box=$('plogbtn');if(box.dataset.l)return;box.dataset.l='1';const sc=document.createElement('script');sc.async=true;sc.src='https://telegram.org/js/telegram-widget.js?22';
+  sc.dataset.telegramLogin='auryxsignupbot';sc.dataset.size='medium';sc.dataset.radius='12';sc.dataset.onauth='auryxProg(user)';box.appendChild(sc)};
+ window.auryxProg=u=>{try{localStorage.setItem(LK,JSON.stringify(u))}catch(e){}lmsg('Loading your progress…');fetchProg(u)};
+ let started=false;const go=()=>{if(started||curTab!=='join')return;started=true;
+  let l=null;try{l=JSON.parse(localStorage.getItem(LK)||'null')}catch(e){}
+  if(l&&Date.now()/1000-(+l.auth_date||0)<86000)fetchProg(l);else btn()};
+ drawProg();addEventListener('auryxtab',go);go();
+})();
+
 // tabbed sections
 const order=['home','join','signals','tools','journal','learn'];
 const names={home:'Home',join:'Join VIP',signals:'Signals',tools:'Tools',journal:'Journal',learn:'Learn'};
@@ -780,6 +911,7 @@ const show=()=>{
  let v=location.hash.slice(1),target=null;
  if(!order.includes(v)){const el=v&&document.getElementById(v);if(el&&el.dataset.v){target=el;v=el.dataset.v}else v='home'}
  curTab=v;document.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('on',e.dataset.v===v));
+ dispatchEvent(new Event('auryxtab'));
  if(v==='tools'||v==='journal')unlock();
  tb.querySelectorAll('a').forEach(a=>{const on=a.dataset.t===v;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');tb.scrollLeft=a.offsetLeft-tb.clientWidth/2+a.clientWidth/2}else a.removeAttribute('aria-current')});
  const i=order.indexOf(v),pr=order[i-1],nx=order[i+1];
