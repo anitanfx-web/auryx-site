@@ -105,7 +105,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
       <a class="btn p" href="https://t.me/+P2L1n_zxEkdlOGM8" data-free><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8L18 6.6c.4-.3-.1-.5-.6-.2L6.8 13.1 2.2 11.7c-1-.3-1-1 .2-1.5L20.6 3.2c.8-.3 1.6.2 1.3 1.1Z"/></svg>Join our open community</a>
       <a class="btn o" href="#signup" data-vip>Get VIP access</a>
     </div>
-    <div class="memb" data-memb><p><span data-mt>Already in the VIP gc?</span><small data-ms>Log in with Telegram to unlock live trades, signal alerts and the tools.</small></p><a class="btn p" href="#tools" data-mb>Get access now →</a></div>
+    <div class="memb" data-memb><p><span data-mt>Already in the VIP gc?</span><small data-ms>Log in with Telegram to unlock the trading tools.</small></p><a class="btn p" href="#tools" data-mb>Get access now →</a></div>
     <div class="stats">
       <div><b>1000s</b><span>of members</span></div>
       <div><b>6</b><span>signal traders</span></div>
@@ -266,7 +266,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .tip{margin-top:24px;color:var(--mute);font-size:15px;max-width:44em}
 </style>
 <section id="signup" data-v="join"><div class="w">
-  <div class="memb" data-memb><p><span data-mt>Already in the VIP gc?</span><small data-ms>Log in with Telegram to unlock live trades, signal alerts and the tools.</small></p><a class="btn p" href="#tools" data-mb>Get access now →</a></div>
+  <div class="memb" data-memb><p><span data-mt>Already in the VIP gc?</span><small data-ms>Log in with Telegram to unlock the trading tools.</small></p><a class="btn p" href="#tools" data-mb>Get access now →</a></div>
   <h2>Step 1: Who sent you?</h2>
   <div class="imp"><i>!</i><p><b>Do this before anything else.</b> Your PU Prime account has to be opened with the link of the person who sent you. That's how your account gets linked to Auryx and approved for VIP. If you register without it, you'll have to transfer your account before you're approved.</p></div>
   <div class="who" id="who" role="group" aria-label="Who sent you"></div>
@@ -422,7 +422,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 <section id="gate-tools" class="gate" data-v="tools"><div class="w"><div class="gbox">
   <div class="glock" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
   <h2>VIP members: get access</h2>
-  <p class="lead">Live trades, signal alerts, the trade calculator, gold chart, news calendar, guides and journal are free for everyone in Auryx VIP. Log in with the Telegram account you use in the VIP gc.</p>
+  <p class="lead">The trade calculator, gold chart, news calendar, guides and journal are free for everyone in Auryx VIP. Log in with the Telegram account you use in the VIP gc.</p>
   <a class="btn p gtl" href="https://t.me/auryxsignupbot" data-tglogin>Confirm in Telegram</a><p class="gor">Opens @auryxsignupbot to check you’re in the VIP gc, then this page unlocks by itself. Or use the login button:</p><div class="gtg" data-tg></div><p class="gmsg" role="status" data-gmsg></p>
   <p class="gnot">Not in VIP yet? It's free. <a href="#signup">Join Auryx VIP</a></p>
 </div></div></section>
@@ -856,7 +856,7 @@ window.auryxAuth=async user=>{
   const n=done.filter(Boolean).length;$('pbar').style.width=Math.round(n/S.length*100)+'%';
   $('pg').innerHTML=S.map(([k,t,d],i)=>{const a=auto(k);return `<li class="${done[i]?'done':''}"><button type="button" class="ck" data-pk="${k}" ${a?'disabled':''} aria-pressed="${done[i]}" aria-label="${done[i]?'Done':'Mark as done'}: ${esc(t)}">${done[i]?'✓':i+1}</button><div><b>${esc(t)}</b><small>${esc(d)}${a&&k!=='ref'?' · confirmed by the bot':''}</small></div></li>`}).join('');
   const f=done.indexOf(false);
-  $('pnext').innerHTML=f<0?`<b>You're all set 🎉</b><p>You're in Auryx VIP. Head to the Tools tab for live trades, the calculator and signal alerts.</p><a class="btn p" href="#tools">Open Tools</a>`
+  $('pnext').innerHTML=f<0?`<b>You're all set 🎉</b><p>You're in Auryx VIP. Head to the Tools tab for the calculator, gold chart and guides.</p><a class="btn p" href="#tools">Open Tools</a>`
    :`<b>Next: ${esc(S[f][1])}</b><p>${esc(S[f][2])}</p>${next(S[f][0])}`;
  };
  $('pg').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b||b.disabled)return;const k=b.dataset.pk;
@@ -883,7 +883,7 @@ window.auryxAuth=async user=>{
 (()=>{let tk=null;try{tk=localStorage.getItem(TK)}catch(e){}
  if(!tk)return;
  document.querySelectorAll('[data-memb]').forEach(b=>{b.querySelector('[data-mt]').textContent='Welcome back 👋';
-  b.querySelector('[data-ms]').textContent='You’re logged in. Live trades, alerts and tools are ready.';b.querySelector('[data-mb]').textContent='Open my tools →'})})();
+  b.querySelector('[data-ms]').textContent='You’re logged in. Your tools are ready.';b.querySelector('[data-mb]').textContent='Open my tools →'})})();
 
 // log in by confirming in Telegram: the bot checks VIP and this page picks up the token
 (()=>{
@@ -894,7 +894,7 @@ window.auryxAuth=async user=>{
   if(!nonce)return;if(Date.now()>until){stop();gmsg('That took too long. Tap Confirm in Telegram again.');return}
   try{const r=await fetch(GATE+'/login/poll?n='+encodeURIComponent(nonce),{cache:'no-store'});
    if(r.status===200){const d=await r.json();stop();try{localStorage.setItem(TK,d.token)}catch(e){}
-    document.querySelectorAll('[data-memb]').forEach(b=>{b.querySelector('[data-mt]').textContent='Welcome back 👋';b.querySelector('[data-ms]').textContent='You’re logged in. Live trades, alerts and tools are ready.';b.querySelector('[data-mb]').textContent='Open my tools →'});
+    document.querySelectorAll('[data-memb]').forEach(b=>{b.querySelector('[data-mt]').textContent='Welcome back 👋';b.querySelector('[data-ms]').textContent='You’re logged in. Your tools are ready.';b.querySelector('[data-mb]').textContent='Open my tools →'});
     if(curTab!=='tools'&&curTab!=='journal')location.hash='tools';gmsg('Verified ✅ Unlocking…');unlock()}
   }catch(e){}
  };
