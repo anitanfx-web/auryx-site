@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Auryx">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Auryx VIP</title>
-<meta name="description" content="Free VIP gold, Bitcoin and Nasdaq signals on Telegram. Join the Auryx open community or get free VIP with PU Prime.">
+<meta name="description" content="Free VIP gold, Bitcoin and Nasdaq signals on Telegram. Join the Auryx open community or get free VIP through our partner brokers, STARTRADER and PU Prime.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -100,7 +100,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 <header class="hero" id="top" data-v="home"><div class="w">
   <div>
     <h1>Trade gold with <span>Auryx VIP</span></h1>
-    <p>Gold, Bitcoin and Nasdaq signals from six traders, clear copy-trading guides and a community that helps you get set up properly, all on Telegram. <b style="color:var(--ink)">VIP costs nothing</b>: just register with PU Prime through our link.</p>
+    <p>Gold, Bitcoin and Nasdaq signals from six traders, clear copy-trading guides and a community that helps you get set up properly, all on Telegram. <b style="color:var(--ink)">VIP costs nothing</b>: just register with our partner broker through the link of the person who sent you.</p>
     <div class="ctas">
       <a class="btn p" href="https://t.me/+P2L1n_zxEkdlOGM8" data-free><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8L18 6.6c.4-.3-.1-.5-.6-.2L6.8 13.1 2.2 11.7c-1-.3-1-1 .2-1.5L20.6 3.2c.8-.3 1.6.2 1.3 1.1Z"/></svg>Join our open community</a>
       <a class="btn o" href="#signup" data-vip>Get VIP access</a>
@@ -268,16 +268,16 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 <section id="signup" data-v="join"><div class="w">
   <div class="memb" data-memb><p><span data-mt>Already in the VIP gc?</span><small data-ms>Log in with Telegram to unlock the trading tools.</small></p><a class="btn p" href="#tools" data-mb>Get access now →</a></div>
   <h2>Step 1: Who sent you?</h2>
-  <div class="imp"><i>!</i><p><b>Do this before anything else.</b> Your PU Prime account has to be opened with the link of the person who sent you. That's how your account gets linked to Auryx and approved for VIP. If you register without it, you'll have to transfer your account before you're approved.</p></div>
+  <div class="imp"><i>!</i><p><b>Do this before anything else.</b> Your trading account has to be opened with the link of the person who sent you. That's how your account gets linked to Auryx and approved for VIP. If you register without it, you'll have to transfer your account before you're approved.</p></div>
   <div class="who" id="who" role="group" aria-label="Who sent you"></div>
   <div class="picked" id="picked" hidden></div>
-  <p class="tip">Not sure who sent you? Ask the person who shared Auryx with you before you register. Already have a PU Prime account? Don't make a new one: see "Already with PU Prime?" below.</p>
+  <p class="tip">Not sure who sent you? Ask the person who shared Auryx with you before you register. Already have an account with STARTRADER or PU Prime? Read "Already have an account?" below first.</p>
 </div></section>
 
 <section id="free" data-v="join"><div class="w fr">
   <div>
     <h2>VIP is free</h2>
-    <p class="lead">No subscription and no monthly fee. We're partnered with PU Prime, so you get VIP access just by opening and funding your trading account through our link.</p>
+    <p class="lead">No subscription and no monthly fee. We're partnered with STARTRADER and PU Prime, so you get VIP access just by opening and funding your trading account through our link.</p>
     <div class="dep">
       <div><b>£50</b><span>Minimum deposit</span></div>
       <div class="rec"><b>£200+</b><span>Recommended: small accounts are harder to grow</span></div>
@@ -308,7 +308,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 </style>
 <section id="howto" data-v="join"><div class="w">
   <h2>How to join VIP</h2>
-  <p class="lead">The sign-up bot walks you through it with tutorial videos. Here's what to expect.</p>
+  <p class="lead">The sign-up bot walks you through it step by step. Here's what to expect.</p>
   <ol class="steps" id="steps"></ol>
   <div class="ref">
     <h3>Picked who sent you?</h3>
@@ -316,8 +316,8 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
     <a class="btn p" href="#signup" style="background:var(--p)">Pick who sent you</a>
   </div>
   <div class="ref">
-    <h3>Already with PU Prime?</h3>
-    <p style="margin:0">You don't need a new account. Message the sign-up bot and choose transfer: it sends you the transfer guide, and an admin gives you the partner code to move your account across. Once it's done you get the same VIP invite.</p>
+    <h3>Already have an account?</h3>
+    <p style="margin:0" id="xfer"></p>
   </div>
   <div class="ctas">
     <a class="btn p" href="#signup" data-vip>Start with @auryxsignupbot</a>
@@ -591,17 +591,21 @@ document.getElementById('trs').innerHTML=trs.map(n=>`<div class="t"><div class="
 
 const steps=[
  ['Pick who sent you','Choose the person who sent you at the top of this page. This links your account to them.'],
- ['Register on PU Prime','Open PU Prime with their link, register and verify your account.'],
+ ['Register with the broker','Open the broker with their link, register and verify your account.'],
  ['Message the sign-up bot','Open @auryxsignupbot from the same place, so it already knows who sent you.'],
  ['Fund your account','Deposit at least £50 (we recommend £200+). Use the lot size guide to plan your risk.'],
- ['Install MetaTrader 5','Log in and add the XAUUSD.s chart, as shown in the tutorial video.'],
+ ['Install MetaTrader 5','Log in with your trading account and add the gold chart (search XAUUSD).'],
  ['Get approved and invited','An admin checks your sign-up and sends your VIP invite.']
 ];
-document.getElementById('steps').innerHTML=steps.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join('');
+const drawSteps=b=>{document.getElementById('steps').innerHTML=steps.map(([t,p],i)=>{if(b&&i===1){t='Register on '+b;p=b==='STARTRADER'?'Open STARTRADER with their link. Enter your email, country and password, fill in your details, apply for a live MT5 account, then upload your ID and proof of address. ID checks usually take 1 to 2 working days.':'Open PU Prime with their link, register and verify your account.'}return `<li><h3>${t}</h3><p>${p}</p></li>`}).join('')};
 
+// Anitan is with STARTRADER (since 26 Dec 2026), everyone else is PU Prime
+const ST_LINK='https://www.startrader.com/live-account/?affid=MzQ0OTg1NzU=&ibpRebateCode=MzQ0OTg1NzVTVDEwNjg3';
 const refs=[
- ['ABFX','DnAWw9E6','abfx'],['Sellz','7VthZDA1','sellzfx'],['Yz','itzyzyz','yz'],['Kaisess','E5ZvP5qz','kaisess'],['Tekz','owanR0kY','tekz'],['KM','wjCHj790','km'],['Sapphire','2lWHuaad','sapphire'],['Ruby-Mia','https://www.puprime.partners/forex-trading-account/?affid=MzM3NzI0NDM=','rubymia'],['Auryx free gc','anitanfx','freegc'],['Anitan','anitanfx','anitanfx']
+ ['ABFX','DnAWw9E6','abfx'],['Sellz','7VthZDA1','sellzfx'],['Yz','itzyzyz','yz'],['Kaisess','E5ZvP5qz','kaisess'],['Tekz','owanR0kY','tekz'],['KM','wjCHj790','km'],['Sapphire','2lWHuaad','sapphire'],['Ruby-Mia','https://www.puprime.partners/forex-trading-account/?affid=MzM3NzI0NDM=','rubymia'],['Auryx free gc',ST_LINK,'freegc'],['Anitan',ST_LINK,'anitanfx']
 ];
+// which broker a partner's link goes to
+const brk=c=>/startrader/i.test(c)?'STARTRADER':'PU Prime';
 const BOT='https://t.me/auryxsignupbot',PU='https://puvip.co/la-partners/',pul=c=>/^https?:/.test(c)?c:PU+c;
 // where this visitor came from (?src=tiktok / utm_source), passed to the bot so /sources can count it
 let src='web';try{const q=new URLSearchParams(location.search),v=(q.get('src')||q.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20);if(v)localStorage.setItem('auryx-src',v);src=localStorage.getItem('auryx-src')||'web'}catch(e){}
@@ -612,12 +616,17 @@ if(qp){const m=refs.find(r=>r[2]===qp.toLowerCase()||r[0].toLowerCase()===qp.toL
 const who=document.getElementById('who'),picked=document.getElementById('picked'),refbar=document.getElementById('refbar'),refnote=document.getElementById('refnote');
 const drawRef=()=>{
  setTimeout(()=>window.drawProg&&window.drawProg());
- const r=refs.find(x=>x[2]===ref);
+ const r=refs.find(x=>x[2]===ref),b=r&&brk(r[1]);
+ drawSteps(b);
+ document.getElementById('xfer').textContent=b==='STARTRADER'
+  ?`Already on STARTRADER? You don't need a new account. Message the sign-up bot and tap "I already have STARTRADER": it gives you the email to send so they move your account to us, usually within 3 working days. Only have a PU Prime account? That can't be moved to STARTRADER, so you'd open a new STARTRADER account with the link above.`
+  :b?`Already on PU Prime? You don't need a new account. Message the sign-up bot and tap "I already have PU Prime": it sends you the transfer guide and the partner code to move your account across. Once it's done you get the same VIP invite.`
+  :`Pick who sent you first, because it depends on which broker they're with. If you're already with that broker you can move your account across instead of making a new one, and the sign-up bot shows you how.`;
  who.innerHTML=refs.map(([n,c,k])=>{const none=k==='anitanfx';return `<button type="button" data-k="${k}" class="${none?'none':''}" aria-pressed="${k===ref}"><b>${n}</b><span>${none?'Anitan sent me, or nobody did':k==='freegc'?'I came from the Auryx free gc':n+' sent me'}</span><em>${k===ref?'Selected':'This is who sent me →'}</em></button>`}).join('');
  if(!r){picked.hidden=true;refbar.hidden=true;refnote.textContent="You haven't picked who sent you yet. Do that first so your account is linked to the right person.";return}
  const [n,c,k]=r;
  picked.hidden=false;
- picked.innerHTML=`<h3>You're signing up with ${n}</h3><ol><li><b>Register on PU Prime with ${n}'s link</b><p>Use this exact link. Don't search for PU Prime yourself.</p><a class="btn p" href="${pul(c)}" rel="noopener">Open PU Prime (${n}'s link)</a></li><li><b>Message the sign-up bot</b><p>It already knows ${n} sent you, and walks you through funding, MT5 and getting approved.</p><a class="btn o" href="${BOT}${sa(k)}">Open @auryxsignupbot</a></li></ol><button type="button" class="chg" data-chg>Wrong person? Change who sent you</button>`;
+ picked.innerHTML=`<h3>You're signing up with ${n}</h3><ol><li><b>Register on ${b} with ${n}'s link</b><p>Use this exact link. Don't search for ${b} yourself.</p><a class="btn p" href="${pul(c)}" rel="noopener">Open ${b} (${n}'s link)</a></li><li><b>Message the sign-up bot</b><p>It already knows ${n} sent you, and walks you through funding, MT5 and getting approved.</p><a class="btn o" href="${BOT}${sa(k)}">Open @auryxsignupbot</a></li></ol><button type="button" class="chg" data-chg>Wrong person? Change who sent you</button>`;
  refbar.hidden=false;refbar.innerHTML=`<span>Signing up with <b>${n}</b></span><a href="#signup">Change</a>`;
  refnote.textContent=`You're signing up with ${n}. Use ${n}'s link when you register.`;
 };
@@ -629,10 +638,10 @@ drawRef();
 
 const faqs=[
  ['What’s the open community?','Our public Telegram group. Anyone can join to see how Auryx works and chat with members before getting VIP.'],
- ['How is VIP free?','We’re a PU Prime partner. When you register through our link the broker pays us, not you, so there’s no subscription or monthly fee.'],
- ['What do I need for VIP?','A verified PU Prime account registered through the link you’re given, a deposit of at least £50, and MetaTrader 5. The sign-up bot takes you through each step.'],
+ ['How is VIP free?','We’re partnered with STARTRADER and PU Prime. When you register through our link the broker pays us, not you, so there’s no subscription or monthly fee.'],
+ ['What do I need for VIP?','A verified trading account with STARTRADER or PU Prime (it depends who sent you), registered through the link you’re given, a deposit of at least £50, and MetaTrader 5. The sign-up bot takes you through each step.'],
  ['What is the Auryx signals topic?','A trades-only topic in VIP where AnitanFX posts gold signals, results and breakeven calls live, so you never miss an entry.'],
- ['I already have a PU Prime account. Can I still join?','Yes, there is a transfer guide for moving your account across. Message the sign-up bot and an admin will help.'],
+ ['I already have a PU Prime or STARTRADER account. Can I still join?','Yes. If the person who sent you is with the same broker, you can move your account across and the sign-up bot shows you how. If they’re with the other one, you’ll need a new account through their link.'],
  ['How much should I start with?','Only what you can afford to lose. The minimum is £50, but we recommend £200+ because small accounts are harder to grow. Our rule is 0.01 lot per £100.'],
  ['I’m in the UK. Can I join?','Yes, most of our members are UK-based.'],
  ['Do I need trading experience?','No. The tutorial videos and copy-trading guide cover how to enter a trade from scratch.'],
@@ -744,7 +753,7 @@ const QZ=[
  ['Using the £100 = 0.01 rule, what lot size suits a £500 account?',['0.01','0.05','0.50'],1,'£500 is five lots of £100, so 5 × 0.01 = 0.05.'],
  ['What is layering?',['Opening a few small entries across the entry zone','Using several different brokers','Adding bigger lots to a losing trade'],0,'Layering spreads small entries through the zone instead of one big entry.'],
  ['When should you be extra careful trading gold?',['Around big USD news like CPI or NFP','Only on Mondays','Whenever the chart is green'],0,'High impact USD news can make gold spike fast. Check the news on the Tools tab.'],
- ['What do you need to get Auryx VIP for free?',['A monthly subscription','A PU Prime account through our link, with at least £50 deposited','Nothing at all'],1,'VIP is free when you register with PU Prime through our link and fund your account.']
+ ['What do you need to get Auryx VIP for free?',['A monthly subscription','An account with our partner broker through our link, with at least £50 deposited','Nothing at all'],1,'VIP is free when you register with our partner broker through our link and fund your account.']
 ];
 const qa=new Array(QZ.length).fill(null);
 const drawQ=()=>{$('qz').innerHTML=QZ.map(([q,o,c,x],i)=>`<div class="qq"><h3>${i+1}. ${q}</h3><div class="qo">${o.map((t,j)=>`<button type="button" data-q="${i}" data-o="${j}" ${qa[i]!=null?'disabled':''} class="${qa[i]!=null&&j===c?'ok':qa[i]===j&&j!==c?'no':''}">${t}</button>`).join('')}</div><p class="qe" ${qa[i]==null?'hidden':''}>${qa[i]===c?'Correct. ':'Not quite. '}${x}</p></div>`).join('');
@@ -829,11 +838,11 @@ window.auryxAuth=async user=>{
  const S=[
   ['ref','Pick who sent you','So your account is linked to the right person.'],
   ['bot','Open the sign-up bot','Message @auryxsignupbot from your partner’s button.'],
-  ['reg','Register and verify on PU Prime','Use your partner’s link, then upload your ID.'],
+  ['reg','Register and verify with the broker','Use your partner’s link, then upload your ID.'],
   ['dep','Deposit','£100 = 0.01 lot. We recommend £200 or more.'],
-  ['mt5','Install MetaTrader 5','Log in with your PU Prime MT5 details.'],
-  ['chart','Add XAUUSD.s','Quotes → + → search XAUUSD.s.'],
-  ['proof','Send proof to the bot','Your PU Prime account number and a screenshot.'],
+  ['mt5','Install MetaTrader 5','Log in with your trading account number and password.'],
+  ['chart','Add gold','Quotes → + → search XAUUSD. On PU Prime it’s XAUUSD.s.'],
+  ['proof','Send proof to the bot','Your MT5 account number and a screenshot.'],
   ['vip','Get approved and join VIP','An admin checks your proof and the bot sends your invite.']];
  let mine={},bot=null;try{mine=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}
  const save=()=>{try{localStorage.setItem(PK,JSON.stringify(mine))}catch(e){}};
@@ -849,7 +858,7 @@ window.auryxAuth=async user=>{
  const next=k=>{const r=refs.find(x=>x[2]===ref);
   if(k==='ref')return `<a class="btn p" href="#signup">Pick who sent you</a>`;
   if(k==='bot'||k==='proof'||k==='vip')return `<a class="btn p" href="${BOT}${sa(ref)}" rel="noopener">Open @auryxsignupbot</a>`;
-  if(k==='reg')return r?`<a class="btn p" href="${pul(r[1])}" rel="noopener">Open PU Prime (${esc(r[0])}’s link)</a>`:`<a class="btn p" href="#signup">Pick who sent you first</a>`;
+  if(k==='reg')return r?`<a class="btn p" href="${pul(r[1])}" rel="noopener">Open ${brk(r[1])} (${esc(r[0])}’s link)</a>`:`<a class="btn p" href="#signup">Pick who sent you first</a>`;
   return `<a class="btn p" href="${BOT}${sa(ref)}" rel="noopener">Show me how in the bot</a>`};
  window.drawProg=()=>{
   const done=S.map(([k])=>auto(k)||!!mine[k]);
