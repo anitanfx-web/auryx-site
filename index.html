@@ -599,10 +599,10 @@ const steps=[
 ];
 const drawSteps=b=>{document.getElementById('steps').innerHTML=steps.map(([t,p],i)=>{if(b&&i===1){t='Register on '+b;p=b==='STARTRADER'?'Open STARTRADER with their link. Enter your email, country and password, fill in your details, apply for a live MT5 account, then upload your ID and proof of address. ID checks usually take 1 to 2 working days.':'Open PU Prime with their link, register and verify your account.'}return `<li><h3>${t}</h3><p>${p}</p></li>`}).join('')};
 
-// Anitan (since 26 Dec 2026), Kaisess, Vietaiden, Cameron, Henok and Khy (was KM, key stays km) (since 29 Dec 2026) are with STARTRADER, everyone else is PU Prime
+// Anitan (since 26 Dec 2026), Kaisess, Vietaiden, Cameron, Henok, ABFX and Khy (was KM, key stays km) (since 29 Dec 2026) are with STARTRADER, everyone else is PU Prime
 const ST_LINK='https://www.startrader.com/live-account/?affid=MzQ0OTg1NzU=&ibpRebateCode=MzQ0OTg1NzVTVDEwNjg3';
 const refs=[
- ['Anitan',ST_LINK,'anitanfx'],['Cameron','https://strex.live/la-com/cameron','cameron'],['ABFX','DnAWw9E6','abfx'],['Sellz','7VthZDA1','sellzfx'],['Yz','itzyzyz','yz'],['Kaisess','https://strex.live/la-com/KAISESS','kaisess'],['Tekz','owanR0kY','tekz'],['Khy','https://strex.live/la-com/KHYXFX','km'],['Sapphire','2lWHuaad','sapphire'],['Ruby-Mia','https://www.puprime.partners/forex-trading-account/?affid=MzM3NzI0NDM=','rubymia'],['Vietaiden','https://strex.live/la-com/5WxT0R3R','vietaiden'],['Henok','https://www.startrader.com/live-account/?affid=MzQ0OTkwNzc=','henok'],['Auryx free gc',ST_LINK,'freegc']
+ ['Anitan',ST_LINK,'anitanfx'],['Cameron','https://strex.live/la-com/cameron','cameron'],['ABFX','https://strex.live/la-com/Hehqi3Xa','abfx'],['Sellz','7VthZDA1','sellzfx'],['Yz','itzyzyz','yz'],['Kaisess','https://strex.live/la-com/KAISESS','kaisess'],['Tekz','owanR0kY','tekz'],['Khy','https://strex.live/la-com/KHYXFX','km'],['Sapphire','2lWHuaad','sapphire'],['Ruby-Mia','https://www.puprime.partners/forex-trading-account/?affid=MzM3NzI0NDM=','rubymia'],['Vietaiden','https://strex.live/la-com/5WxT0R3R','vietaiden'],['Henok','https://www.startrader.com/live-account/?affid=MzQ0OTkwNzc=','henok'],['Auryx free gc',ST_LINK,'freegc']
 ];
 // which broker a partner's link goes to
 const brk=c=>/startrader|strex\.live/i.test(c)?'STARTRADER':'PU Prime';
