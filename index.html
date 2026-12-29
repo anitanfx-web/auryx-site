@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Auryx">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Auryx VIP</title>
-<meta name="description" content="Free VIP gold, Bitcoin and Nasdaq signals on Telegram. Join the Auryx open community or get free VIP through our partner brokers, STARTRADER and PU Prime.">
+<meta name="description" content="Free VIP gold, Bitcoin and Nasdaq signals on Telegram. Join the Auryx open community or get free VIP through our main broker, STARTRADER.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -277,7 +277,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 <section id="free" data-v="join"><div class="w fr">
   <div>
     <h2>VIP is free</h2>
-    <p class="lead">No subscription and no monthly fee. We're partnered with STARTRADER and PU Prime, so you get VIP access just by opening and funding your trading account through our link.</p>
+    <p class="lead">No subscription and no monthly fee. Our main broker is STARTRADER, and you get VIP access just by opening and funding your trading account through our link.</p>
     <div class="dep">
       <div><b>£50</b><span>Minimum deposit</span></div>
       <div class="rec"><b>£200+</b><span>Recommended: small accounts are harder to grow</span></div>
@@ -591,7 +591,7 @@ document.getElementById('trs').innerHTML=trs.map(n=>`<div class="t"><div class="
 
 const steps=[
  ['Pick who sent you','Choose the person who sent you at the top of this page. This links your account to them.'],
- ['Register with the broker','Open the broker with their link, register and verify your account.'],
+ ['Register with the broker','Usually STARTRADER, our main broker. Open it with their link, register and verify your account.'],
  ['Message the sign-up bot','Open @auryxsignupbot from the same place, so it already knows who sent you.'],
  ['Fund your account','Deposit at least £50 (we recommend £200+). Use the lot size guide to plan your risk.'],
  ['Install MetaTrader 5','Log in with your trading account and add the gold chart (search XAUUSD).'],
@@ -638,10 +638,10 @@ drawRef();
 
 const faqs=[
  ['What’s the open community?','Our public Telegram group. Anyone can join to see how Auryx works and chat with members before getting VIP.'],
- ['How is VIP free?','We’re partnered with STARTRADER and PU Prime. When you register through our link the broker pays us, not you, so there’s no subscription or monthly fee.'],
- ['What do I need for VIP?','A verified trading account with STARTRADER or PU Prime (it depends who sent you), registered through the link you’re given, a deposit of at least £50, and MetaTrader 5. The sign-up bot takes you through each step.'],
+ ['How is VIP free?','Our main broker is STARTRADER. When you register through our link the broker pays us, not you, so there’s no subscription or monthly fee.'],
+ ['What do I need for VIP?','A verified trading account with STARTRADER, our main broker (a few of our partners still use PU Prime, and picking who sent you shows you which), registered through the link you’re given, a deposit of at least £50, and MetaTrader 5. The sign-up bot takes you through each step.'],
  ['What is the Auryx signals topic?','A trades-only topic in VIP where AnitanFX posts gold signals, results and breakeven calls live, so you never miss an entry.'],
- ['I already have a PU Prime or STARTRADER account. Can I still join?','Yes. If the person who sent you is with the same broker, you can move your account across and the sign-up bot shows you how. If they’re with the other one, you’ll need a new account through their link.'],
+ ['I already have a STARTRADER or PU Prime account. Can I still join?','Yes. If the person who sent you is with the same broker, you can move your account across and the sign-up bot shows you how. If they’re with the other one, you’ll need a new account through their link.'],
  ['How much should I start with?','Only what you can afford to lose. The minimum is £50, but we recommend £200+ because small accounts are harder to grow. Our rule is 0.01 lot per £100.'],
  ['I’m in the UK. Can I join?','Yes, most of our members are UK-based.'],
  ['Do I need trading experience?','No. The tutorial videos and copy-trading guide cover how to enter a trade from scratch.'],
@@ -841,7 +841,7 @@ window.auryxAuth=async user=>{
   ['reg','Register and verify with the broker','Use your partner’s link, then upload your ID.'],
   ['dep','Deposit','£100 = 0.01 lot. We recommend £200 or more.'],
   ['mt5','Install MetaTrader 5','Log in with your trading account number and password.'],
-  ['chart','Add gold','Quotes → + → search XAUUSD. On PU Prime it’s XAUUSD.s.'],
+  ['chart','Add gold','Quotes → + → search XAUUSD (not XAUUSD247). Only on PU Prime is it XAUUSD.s.'],
   ['proof','Send proof to the bot','Your MT5 account number and a screenshot.'],
   ['vip','Get approved and join VIP','An admin checks your proof and the bot sends your invite.']];
  let mine={},bot=null;try{mine=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}
