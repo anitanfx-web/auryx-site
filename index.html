@@ -8,6 +8,8 @@
 <link rel="icon" href="/icons/icon-32.png" sizes="32x32">
 <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
+<script>/* opened inside Telegram: load Telegram's helper before anything touches the address */
+try{if(/tgWebAppData=/.test(location.hash)||sessionStorage.getItem('__telegram__initParams'))document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>')}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Auryx">
@@ -55,6 +57,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .memb p{margin:0;color:var(--ink);font-weight:600}.memb p small{display:block;color:var(--mute);font-weight:400;font-size:14px;margin-top:2px}
 .memb .btn{min-height:46px;padding:0 20px;font-size:15px;white-space:nowrap}
 #signup .memb{max-width:none;margin:0 0 26px}
+.tg .gtl,.tg .gor,.tg .gtg,.tg .memb,.tg .plog,.tg nav .btn,.tgvip .gnot,.tgvip #tabs [data-t=join],.tgvip #pn [href="#join"]{display:none}
 .gtl{margin:6px 0 10px}.gor{color:var(--mute);font-size:14px;margin:0 auto 12px;max-width:30em}
 </style>
 <nav><div class="w">
@@ -766,7 +769,8 @@ drawQ();
 
 // web app: install prompt + offline support
 const inst=document.getElementById('inst'),ib=document.getElementById('instb');
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const TG=window.Telegram?.WebApp?.initData?window.Telegram.WebApp:null;   // set only when opened inside Telegram
+const standalone=!!TG||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 let closed=false;try{closed=localStorage.getItem('auryx-inst')==='x'}catch(e){}
 let dp=null;
 if(!standalone&&!closed){
@@ -800,12 +804,12 @@ const GATE='https://auryx-signup-production.up.railway.app',TK='auryx-tg';
 const AX={$,esc,ukt,gate:GATE,tk:()=>{try{return localStorage.getItem(TK)}catch(e){return null}}};
 let toolsReady=false,toolsBusy=false,curTab='home';
 const gmsg=t=>document.querySelectorAll('[data-gmsg]').forEach(e=>{e.textContent=t});
-const tgBtn=()=>document.querySelectorAll('.gate.on [data-tg]').forEach(box=>{if(box.dataset.l)return;box.dataset.l='1';
+const tgBtn=()=>TG?null:document.querySelectorAll('.gate.on [data-tg]').forEach(box=>{if(box.dataset.l)return;box.dataset.l='1';
  const sc=document.createElement('script');sc.async=true;sc.src='https://telegram.org/js/telegram-widget.js?22';
  sc.dataset.telegramLogin='auryxsignupbot';sc.dataset.size='large';sc.dataset.radius='14';sc.dataset.onauth='auryxAuth(user)';
  sc.onerror=()=>{box.dataset.l='';gmsg('The Telegram login button couldn’t load. Check your connection and try again.')};box.appendChild(sc)});
 const unlock=async()=>{
- if(toolsReady||toolsBusy)return;let tk=null;try{tk=localStorage.getItem(TK)}catch(e){}
+ if(toolsReady||toolsBusy)return;if(TG&&!tgIn){tgLogin();return}let tk=null;try{tk=localStorage.getItem(TK)}catch(e){}
  if(!tk){tgBtn();return}
  toolsBusy=true;gmsg('Checking your VIP membership…');
  try{
@@ -823,6 +827,28 @@ const unlock=async()=>{
  }catch(e){gmsg('Couldn’t reach the member check. Please try again in a minute.')}
  toolsBusy=false;
 };
+// inside Telegram there's no login: Telegram says who it is and the bot checks they're in VIP, every time it opens
+let tgIn=false,tgBusy=false;
+const tgLogin=async()=>{
+ if(tgBusy)return;tgBusy=true;gmsg('Checking your VIP membership…');
+ try{
+  const r=await fetch(GATE+'/tma',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({init:TG.initData})});const d=await r.json().catch(()=>({}));
+  if(r.ok&&d.token){try{localStorage.setItem(TK,d.token)}catch(e){}tgIn=true;document.documentElement.classList.add('tgvip');unlock()}
+  else{if(r.status===401||r.status===403){try{localStorage.removeItem(TK)}catch(e){}}gmsg(d.message||'Something went wrong. Please try again.')}
+ }catch(e){gmsg('Couldn’t reach the member check. Please try again in a minute.')}
+ tgBusy=false;
+};
+if(TG){
+ document.documentElement.classList.add('tg');
+ TG.ready();TG.expand();try{TG.setHeaderColor('#0b0710');TG.setBackgroundColor('#0b0710');TG.disableVerticalSwipes?.()}catch(e){}
+ document.querySelectorAll('.gbox').forEach(b=>{b.querySelector('h2').textContent='Auryx VIP';
+  b.querySelector('.lead').textContent='The trade calculator, gold chart, news calendar, guides and journal are free for everyone in Auryx VIP.';
+  b.querySelector('.gnot a').href=BOT+'?start=app'});
+ const out=u=>{const x=new URL(u,location.href);/^(t|telegram)\.me$/.test(x.hostname)?TG.openTelegramLink(x.href):TG.openLink(x.href)};
+ window.open=u=>{out(u);return null};
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||a.getAttribute('href').startsWith('#')||!/^https?:$/.test(a.protocol))return;e.preventDefault();out(a.href)});
+ TG.BackButton.onClick(()=>{location.hash='tools'});
+}
 window.auryxAuth=async user=>{
  gmsg('Checking your VIP membership…');
  try{
@@ -879,7 +905,7 @@ window.auryxAuth=async user=>{
    $('plogbtn').innerHTML='';drawProg();
   }catch(e){lmsg('Couldn’t load your progress right now. Your ticks still work.')}
  };
- const btn=()=>{const box=$('plogbtn');if(box.dataset.l)return;box.dataset.l='1';const sc=document.createElement('script');sc.async=true;sc.src='https://telegram.org/js/telegram-widget.js?22';
+ const btn=()=>{const box=$('plogbtn');if(TG||box.dataset.l)return;box.dataset.l='1';const sc=document.createElement('script');sc.async=true;sc.src='https://telegram.org/js/telegram-widget.js?22';
   sc.dataset.telegramLogin='auryxsignupbot';sc.dataset.size='medium';sc.dataset.radius='12';sc.dataset.onauth='auryxProg(user)';box.appendChild(sc)};
  window.auryxProg=u=>{try{localStorage.setItem(LK,JSON.stringify(u))}catch(e){}lmsg('Loading your progress…');fetchProg(u)};
  let started=false;const go=()=>{if(started||curTab!=='join')return;started=true;
@@ -922,14 +948,14 @@ window.auryxAuth=async user=>{
 
 
 // tabbed sections
-const order=['home','join','signals','tools','journal','learn'];
+const order=TG?['tools','journal','signals','learn','home','join']:['home','join','signals','tools','journal','learn'];
 const names={home:'Home',join:'Join VIP',signals:'Signals',tools:'Tools',journal:'Journal',learn:'Learn'};
 const tb=document.getElementById('tabs'),pn=document.getElementById('pn');
 tb.innerHTML=order.map(v=>`<a href="#${v}" data-t="${v}">${names[v]}</a>`).join('');
 const show=()=>{
  let v=location.hash.slice(1),target=null;
- if(!order.includes(v)){const el=v&&document.getElementById(v);if(el&&el.dataset.v){target=el;v=el.dataset.v}else v='home'}
- curTab=v;document.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('on',e.dataset.v===v));
+ if(!order.includes(v)){const el=v&&document.getElementById(v);if(el&&el.dataset.v){target=el;v=el.dataset.v}else v=order[0]}
+ curTab=v;if(TG)v==='tools'?TG.BackButton.hide():TG.BackButton.show();document.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('on',e.dataset.v===v));
  dispatchEvent(new Event('auryxtab'));
  if(v==='tools'||v==='journal')unlock();
  tb.querySelectorAll('a').forEach(a=>{const on=a.dataset.t===v;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');tb.scrollLeft=a.offsetLeft-tb.clientWidth/2+a.clientWidth/2}else a.removeAttribute('aria-current')});
